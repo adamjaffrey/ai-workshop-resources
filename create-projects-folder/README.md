@@ -3,9 +3,9 @@ name: create-projects-folder-project
 description: Describe development and tracking for Create Projects Folder.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.0.1"
-  update_summary: "Establish independent skill project tracking"
-  updated_at: "Sat 17 Oct 2026 at 12:44:42 pm AEDT (+11:00)"
+  doc_revision: "26.11.2"
+  update_summary: "Use current PGS terminology"
+  updated_at: "Fri 20 Nov 2026 at 11:45:07 am AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -22,9 +22,9 @@ This folder is the development project for the `create-projects-folder` skill. I
 
 ## Version Ownership
 
-Document revisions are independent of software artefact versions. The existing `VERSION` file contains `26.0.7` and is tracked in Git. It is retained as legacy information, not adopted as a verified PVS build authority. No release entries or build timestamps have been reconstructed from that value.
+Document revisions are independent of software artefact versions. The existing `VERSION` file contains `26.0.7` and is tracked in Git. It is retained as legacy information, not adopted as a verified PGS build authority. No release entries or build timestamps have been reconstructed from that value.
 
-At the next packaging migration, follow PVS: keep development tracking here and place the installable package under `package/create-projects-folder/`, with exactly one authoritative `VERSION.txt` inside that package. Reconcile the legacy version and build evidence before finalising an artefact; never reduce or reuse an assigned version. The pending migration is recorded in [BACKLOG.md](BACKLOG.md).
+At the next packaging migration, follow PGS: keep development tracking here and place the installable package under `package/create-projects-folder/`, with exactly one authoritative `VERSION.txt` inside that package. Reconcile the legacy version and build evidence before finalising an artefact; never reduce or reuse an assigned version. The pending migration is recorded in [BACKLOG.md](BACKLOG.md).
 
 ## Development Boundary
 

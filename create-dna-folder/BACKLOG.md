@@ -3,16 +3,16 @@ name: create-dna-folder-backlog
 description: Record unfinished proposed work for Create DNA Folder.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.0.1"
-  update_summary: "Record the pending skill packaging migration"
-  updated_at: "Sat 17 Oct 2026 at 12:44:42 pm AEDT (+11:00)"
+  doc_revision: "26.11.2"
+  update_summary: "Use current PGS terminology"
+  updated_at: "Fri 20 Nov 2026 at 11:45:07 am AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Create DNA Folder Backlog
 
-## Establish The PVS Package And Version Authority
+## Establish The PGS Package And Version Authority
 
 **Added at:** Sat 17 Oct 2026 at 12:44:42 pm AEDT (+11:00)
 
@@ -29,7 +29,7 @@ Separate the installable skill package from its development tracking and establi
 - Reconcile legacy `VERSION` information against available build and distribution evidence without inventing release history or reducing an assigned version.
 - Place runtime files in `package/create-dna-folder/` and maintain exactly one authoritative `VERSION.txt` there.
 - Verify supporting references, installer discovery and any direct-path consumers before changing published installation paths.
-- Validate and finalise the skill artefact under PVS, recording its actual build provenance in this project’s changelog.
+- Validate and finalise the skill artefact under PGS, recording its actual build provenance in this project’s changelog.
 - Keep the project README, changelog and backlog outside the installable package.
 
 ### Notes

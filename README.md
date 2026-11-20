@@ -3,9 +3,9 @@ name: ai-workshop-resources
 description: Index independently maintained workshop products and their tracking.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.0.2"
-  update_summary: "Index the consolidated website design decisions"
-  updated_at: "Tue 20 Oct 2026 at 05:16:08 pm AEDT (+11:00)"
+  doc_revision: "26.11.3"
+  update_summary: "Use current PGS terminology"
+  updated_at: "Fri 20 Nov 2026 at 11:45:07 am AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -33,6 +33,6 @@ The [Website Design Decision Log](website/DESIGN-DECISIONS.md) indexes visual an
 
 The root [CHANGELOG.md](CHANGELOG.md) and [BACKLOG.md](BACKLOG.md) cover only repository-wide work. There is no combined repository artefact version. [AGENTS.md](AGENTS.md) contains shared instructions.
 
-The website retains its existing `website/VERSION.txt` and complete build history. Each skill has independent development tracking; its README describes legacy version evidence and the remaining PVS packaging migration. This documentation-only split preserves source and installation paths and does not create a software build.
+The website retains its existing `website/VERSION.txt` and complete build history. Each skill has independent development tracking; its README describes legacy version evidence and the remaining PGS packaging migration. This documentation-only split preserves source and installation paths and does not create a software build.
 
 Every governed document has its own `metadata.doc_revision`. Never synchronise document revisions with product artefact versions, or increment one product because another changed. Cross-product changes update only the affected products and may share one coherent local Git commit.

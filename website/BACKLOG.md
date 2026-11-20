@@ -3,9 +3,9 @@ name: website-backlog
 description: Record unfinished proposed work for the workshop website.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.10.9"
-  update_summary: "Record phased private skill distribution and email authentication"
-  updated_at: "Sun 25 Oct 2026 at 12:05:04 pm AEDT (+11:00)"
+  doc_revision: "26.11.10"
+  update_summary: "Use current PGS terminology"
+  updated_at: "Fri 20 Nov 2026 at 11:45:07 am AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -48,7 +48,7 @@ Deferred proposed work at Adam's request following concern about development cos
 5. **Define the update experience.** Installed skills continue working after token expiry. Future downloads require current authorisation; the supported recovery flow is to revisit the site, authenticate and copy a fresh installation prompt. Test whether the chosen installer retains source URLs and how its update command behaves with expired credentials before promising standalone automatic updates.
 6. **Make email delivery and recovery reliable.** Establish the sending service and domain configuration, code lifetime, single-use verification, resend behaviour, attempt limits and send-rate limits. Avoid responses that reveal whether an email is registered. Test delays, undelivered codes and service failures, and provide a clear recovery route for legitimate participants. Email delivery is the principal new operational dependency in phase two.
 7. **Protect tokens from phase one.** Limit tokens to downloads, provide rotation/revocation and exclude credentials from application logs and analytics. Inspect terminal history, AI conversations, installer metadata and retained URLs as possible disclosure locations. Verify current installer telemetry behaviour and disable it in the installation prompts; do not assume a non-GitHub source URL is omitted. Review what third-party infrastructure records and document unavoidable retention limits.
-8. **Package once and publish deliberately.** Generate archives from the maintained skill sources rather than manually maintaining a second copy. Include all runtime files, retain identifiable package versions and rollback capability, and resolve a stable latest destination to the latest published package. Source edits alone must not alter hosted downloads. Serve archives only through the authorisation endpoint, with no public-static-file bypass or cache behaviour that exposes protected downloads across users. Preserve each skill's independent packaging/version authority and account for its recorded PVS packaging migration.
+8. **Package once and publish deliberately.** Generate archives from the maintained skill sources rather than manually maintaining a second copy. Include all runtime files, retain identifiable package versions and rollback capability, and resolve a stable latest destination to the latest published package. Source edits alone must not alter hosted downloads. Serve archives only through the authorisation endpoint, with no public-static-file bypass or cache behaviour that exposes protected downloads across users. Preserve each skill's independent packaging/version authority and account for its recorded PGS packaging migration.
 
 #### Indicative Development Estimate
 
