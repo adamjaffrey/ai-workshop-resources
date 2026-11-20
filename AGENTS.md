@@ -3,9 +3,9 @@ name: repository-instructions
 description: Govern agent work and preview delivery in this repository.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.10.87"
-  update_summary: "Point governance paths to the final PGS location"
-  updated_at: "Mon 26 Oct 2026 at 08:44:11 pm AEDT (+11:00)"
+  doc_revision: "26.11.88"
+  update_summary: "Link PGS references directly to source"
+  updated_at: "Fri 20 Nov 2026 at 11:11:03 am AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -14,7 +14,7 @@ metadata:
 
 ## Project Versioning System
 
-- Before updating governed project documentation, changing project versioning or build workflows, or producing a software artefact, read `/Users/adamjaffrey/projects/project-governance-system/package/project-governance-system/SKILL.md` completely and follow it.
+- Before updating governed project documentation, changing project versioning or build workflows, or producing a software artefact, read the [Project Governance System (PGS) source package](/Users/adamjaffrey/projects/project-governance-system/package/project-governance-system/SKILL.md) completely and follow it.
 - Treat that packaged skill as the sole Project Versioning System (PVS) authority for document revisions, artefact versions, changelogs, backlogs, and its required local-commit workflow.
 - Never push, tag, release, deploy, publish, or add an AI co-author trailer unless the user explicitly requests it.
 
