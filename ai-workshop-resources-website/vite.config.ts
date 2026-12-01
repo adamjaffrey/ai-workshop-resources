@@ -1,5 +1,5 @@
 import vinext from "vinext";
-import { defineConfig } from "vite";
+import { defineConfig, type Rolldown } from "vite";
 import hostingConfig from "./.openai/hosting.json";
 import { readExecutionProfile } from "./scripts/execution-profile.mjs";
 import { sites } from "./build/sites-vite-plugin";
@@ -66,7 +66,7 @@ export default defineConfig(async ({ command }) => {
         name: "lowercase-client-asset-urls",
         apply: "build",
         enforce: "post",
-        outputOptions(options) {
+        outputOptions(options: Rolldown.OutputOptions) {
           if (this.environment.name !== "client") return {...options, hashCharacters: "hex", assetFileNames: "_next/static/assets/[hash][extname]"};
           // Global lowercase redirects require generated URLs to be lowercase too.
           return {
