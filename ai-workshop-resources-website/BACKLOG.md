@@ -3,14 +3,18 @@ name: website-backlog
 description: Record unfinished proposed work for the workshop website.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.11"
-  update_summary: "Relocate the workshop website project"
-  updated_at: "Tue 01 Dec 2026 at 01:42:03 pm AEDT (+11:00)"
+  doc_revision: "26.12.12"
+  update_summary: "Restore the historical link to the completed tab focus review"
+  updated_at: "Tue 01 Dec 2026 at 02:12:31 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Website Backlog
+
+<a id="review-rounded-tab-focus-geometry"></a>
+
+The rounded tab focus review was completed in v26.0.336. Its outcome is recorded in [Tab Focus Ring Ownership](DECISION-LOG.md#tab-focus-ring-ownership).
 
 ## Host Skills Privately and Introduce Participant Email Authentication
 
