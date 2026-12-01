@@ -3,9 +3,9 @@ name: workshop-website-access
 description: Configure and validate the workshop site's shared-password access.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.181"
-  update_summary: "Relocate the workshop website project"
-  updated_at: "Tue 01 Dec 2026 at 01:42:03 pm AEDT (+11:00)"
+  doc_revision: "26.12.182"
+  update_summary: "Link to the migrated website decision log"
+  updated_at: "Tue 01 Dec 2026 at 01:54:15 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -14,7 +14,7 @@ metadata:
 
 See [Website URL Reference](URL-REFERENCE.md) for the complete canonical path, redirect, hostname, page-title and query-parameter reference.
 
-See the [Design Decision Log](DESIGN-DECISIONS.md) for an indexed consolidation of design choices, known rationale and authoritative rules, including pre-split history and notes where older README values have been superseded. The linked contracts own current design requirements; this README documents implementation context and points to those authorities. Superseded choices remain in the decision log and Git history rather than as instructions to restore old behaviour.
+See the [Design Decision Log](DECISION-LOG.md) for an indexed consolidation of design choices, known rationale and authoritative rules, including pre-split history and notes where older README values have been superseded. The linked contracts own current design requirements; this README documents implementation context and points to those authorities. Superseded choices remain in the decision log and Git history rather than as instructions to restore old behaviour.
 
 ## Folder Map
 
@@ -368,7 +368,7 @@ Control groups use natural-width wrapping rows rather than being forced onto one
 
 ### Shared Navigation Links
 
-The mandatory [Text Links, Anchor Links and Hover States contract](../docs/agent-guidance/interface.md#text-links-anchor-links-and-hover-states) owns all link spacing, icon placement, underline, hover, colour, wrapping and feedback rules. The [exact icon inventory](../docs/agent-guidance/interface.md#exact-icons-and-approved-derivatives) links the approved modified SVGs and their original Lucide sources; the [decision log](DESIGN-DECISIONS.md#navigation-links-and-copy-feedback) explains the modifications and superseded alternatives.
+The mandatory [Text Links, Anchor Links and Hover States contract](../docs/agent-guidance/interface.md#text-links-anchor-links-and-hover-states) owns all link spacing, icon placement, underline, hover, colour, wrapping and feedback rules. The [exact icon inventory](../docs/agent-guidance/interface.md#exact-icons-and-approved-derivatives) links the approved modified SVGs and their original Lucide sources; the [decision log](DECISION-LOG.md#navigation-links-and-copy-feedback) explains the modifications and superseded alternatives.
 
 `lib/workshop-links.mjs` decorates navigation/source links, including dynamically generated catalogue links. `lib/workshop-link-icons.mjs` owns the approved icon paths, text-relative sizing and shared .2em gap. Highlights have zero layout padding and use native cloned background/shadow paint; they do not indent wrapped text. Both icon catalogues use `View Source · PROVIDER · ICON-NAME`. Playground source visibility remains separately controlled.
 

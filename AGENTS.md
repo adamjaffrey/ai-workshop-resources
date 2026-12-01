@@ -3,9 +3,9 @@ name: repository-instructions
 description: Govern agent work and preview delivery in this repository.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.91"
-  update_summary: "Update the workshop website path"
-  updated_at: "Tue 01 Dec 2026 at 01:42:03 pm AEDT (+11:00)"
+  doc_revision: "26.12.92"
+  update_summary: "Link to the migrated website decision log"
+  updated_at: "Tue 01 Dec 2026 at 01:54:15 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -57,7 +57,7 @@ This file owns repository-wide rules and routes detailed work to the contracts b
 | Theme transitions, selector movement or Resources card entrances | [Motion](docs/agent-guidance/motion.md), plus Interface for interaction/layout |
 | Anonymous login backdrops, geometry capture or Sites publication preparation | [Anonymous Backdrops](docs/agent-guidance/backdrops.md) |
 
-Keep cross-cutting policy here. Put precise implementation constraints and test matrices in the appropriate contract, and decision rationale in the single [Design Decision Log](ai-workshop-resources-website/DESIGN-DECISIONS.md). Read its relevant entry before changing an established design choice; record substantive new or revised decisions there in the same change as their owning rules, distinguishing known rationale from undocumented reasons. Use descriptive entry anchors; separate numbered ADR files are not required. Update the owning document instead of copying its rules into multiple places. Do not move active requirements into the decision log without retaining a mandatory contract and a discoverable link.
+Keep cross-cutting policy here. Put precise implementation constraints and test matrices in the appropriate contract, and decision rationale in the single [Design Decision Log](ai-workshop-resources-website/DECISION-LOG.md). Read its relevant entry before changing an established design choice; record substantive new or revised decisions there in the same change as their owning rules, distinguishing known rationale from undocumented reasons. Use descriptive entry anchors; separate numbered ADR files are not required. Update the owning document instead of copying its rules into multiple places. Do not move active requirements into the decision log without retaining a mandatory contract and a discoverable link.
 
 ## Following Established Conventions
 
@@ -90,7 +90,7 @@ Keep cross-cutting policy here. Put precise implementation constraints and test 
 
 ## Recent Interface Learnings
 
-These constraints are detailed in the [Interface contract](docs/agent-guidance/interface.md); their rationale is recorded in [Design Decision Log](ai-workshop-resources-website/DESIGN-DECISIONS.md).
+These constraints are detailed in the [Interface contract](docs/agent-guidance/interface.md); their rationale is recorded in [Design Decision Log](ai-workshop-resources-website/DECISION-LOG.md).
 
 - Mobile URL tables need consistent cell/code typography and scoped text-autosizing control. Use intrinsic table sizing and content-aware columns, not a universal narrow width: keep hostname Status and Owner unwrapped and give Effect a 36–44ch measure; retain useful alias wrapping and horizontal access.
 - Keep sticky heights and tab landing coordinates on whole CSS pixels and exclude the sticky region from scroll anchoring to prevent the first-scroll flicker.

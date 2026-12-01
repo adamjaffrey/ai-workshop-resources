@@ -3,9 +3,9 @@ name: interface-contract
 description: Specify shared appearance, alignment, interaction and Playground fidelity.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.90"
-  update_summary: "Update the workshop website path"
-  updated_at: "Tue 01 Dec 2026 at 01:42:04 pm AEDT (+11:00)"
+  doc_revision: "26.12.91"
+  update_summary: "Link to the migrated website decision log"
+  updated_at: "Tue 01 Dec 2026 at 01:54:15 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -214,7 +214,7 @@ Production sizing uses a 24-unit viewBox at 1.2cap inside a fixed 1cap-wide slot
 
 ## Shared Success and Failure Feedback
 
-Apply this convention to new transient success/failure feedback and reuse `ai-workshop-resources-website/lib/workshop-copy-timing.mjs` for the shared timings and keyframes. Use the closest existing feedback type below rather than inventing a separate animation or cooldown. Keep live components and their Playground specimens in parity. This section is the timing authority; [Navigation Links and Copy Feedback](../../ai-workshop-resources-website/DESIGN-DECISIONS.md#navigation-links-and-copy-feedback) records the rationale.
+Apply this convention to new transient success/failure feedback and reuse `ai-workshop-resources-website/lib/workshop-copy-timing.mjs` for the shared timings and keyframes. Use the closest existing feedback type below rather than inventing a separate animation or cooldown. Keep live components and their Playground specimens in parity. This section is the timing authority; [Navigation Links and Copy Feedback](../../ai-workshop-resources-website/DECISION-LOG.md#navigation-links-and-copy-feedback) records the rationale.
 
 | Phase | Success | Failure |
 |---|---|---|
@@ -294,7 +294,7 @@ Classify a preview by what it presents, not whether its implementation uses an i
 - In the Easter Egg page embed, the native top scroll boundary places Step 3's visible lettering 60px below the pinned selectors' bottom edge, or 30px when the embedded viewport is at most 660px wide. Reuse Resources anchor spacing and heading-ink measurement; this is not a card-edge measurement. Adjust preview layout padding rather than navigating to an anchor or intercepting scrolling. Preserve bottom-first initial positioning and normal scrolling through the specimen; apply the same boundary in Expand View. Preserve the source Step 3 marker/card margins; validate both heading clearance and card-to-heading placement against a real Resources anchor landing. Never cache anchor-icon alignment from zero-width hidden frames; refresh it when the heading becomes measurable.
 - Check palette scroll ownership, every page-embed cap after resize, and Expand View/contract behaviour when changing preview layout. The focused checks are `ai-workshop-resources-website/tests/playground-frame-height-browser-check.mjs` and `ai-workshop-resources-website/tests/playground-specimen-fidelity-browser-check.mjs`.
 
-Rationale and superseded rules: [Specimen Palettes and Page Embeds](../../ai-workshop-resources-website/DESIGN-DECISIONS.md#specimen-palettes-and-page-embeds).
+Rationale and superseded rules: [Specimen Palettes and Page Embeds](../../ai-workshop-resources-website/DECISION-LOG.md#specimen-palettes-and-page-embeds).
 
 ### Gallery Presentation and Icon Maintenance
 

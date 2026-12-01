@@ -3,13 +3,18 @@ name: website-design-decisions
 description: Index website design decisions, their known rationale and owning rules.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.104"
-  update_summary: "Relocate the workshop website project"
-  updated_at: "Tue 01 Dec 2026 at 01:42:03 pm AEDT (+11:00)"
+  doc_revision: "26.12.105"
+  update_summary: "Migrate the website design history to the project decision log"
+  updated_at: "Tue 01 Dec 2026 at 01:54:15 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
+# Decision Log
+
+This log records decisions about the AI Workshop Resources Website and the reasons for them.
+
+<!-- Preserved decision history -->
 # Website Design Decision Log
 
 ## Scope and Authority

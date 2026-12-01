@@ -3,9 +3,9 @@ name: ai-workshop-resources
 description: Index independently maintained workshop products and their tracking.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.4"
-  update_summary: "Update the workshop website path"
-  updated_at: "Tue 01 Dec 2026 at 01:42:03 pm AEDT (+11:00)"
+  doc_revision: "26.12.5"
+  update_summary: "Link to the migrated website decision log"
+  updated_at: "Tue 01 Dec 2026 at 01:54:15 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -27,7 +27,7 @@ This repository contains six independently maintained products: the workshop web
 
 ## Website Design Decisions
 
-The [Website Design Decision Log](ai-workshop-resources-website/DESIGN-DECISIONS.md) indexes visual and interaction decisions, their known rationale and owning rules. It draws primarily on the website README and includes the earlier website history migrated from the root changelog. Current requirements remain in [AGENTS.md](AGENTS.md) and its scoped contracts.
+The [Website Design Decision Log](ai-workshop-resources-website/DECISION-LOG.md) indexes visual and interaction decisions, their known rationale and owning rules. It draws primarily on the website README and includes the earlier website history migrated from the root changelog. Current requirements remain in [AGENTS.md](AGENTS.md) and its scoped contracts.
 
 ## Tracking Boundaries
 
