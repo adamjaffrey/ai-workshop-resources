@@ -3,14 +3,14 @@ name: workshop-website-access
 description: Configure and validate the workshop site's shared-password access.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.0.179"
-  update_summary: "Require both backdrop captures before every Sites publication"
-  updated_at: "Thu 22 Oct 2026 at 10:45:29 pm AEDT (+11:00)"
+  doc_revision: "26.12.180"
+  update_summary: "Rename the README heading to AI Workshop Resources Website"
+  updated_at: "Tue 01 Dec 2026 at 01:39:28 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
-# Workshop Website Access
+# AI Workshop Resources Website
 
 See [Website URL Reference](URL-REFERENCE.md) for the complete canonical path, redirect, hostname, page-title and query-parameter reference.
 
