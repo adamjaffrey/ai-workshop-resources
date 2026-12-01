@@ -3,9 +3,9 @@ name: motion-contract
 description: Preserve theme transitions, selector movement and card reveal timing.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.0.9"
-  update_summary: "Use heading-first anchor focus and shared H3 spacing"
-  updated_at: "Thu 22 Oct 2026 at 10:26:05 pm AEDT (+11:00)"
+  doc_revision: "26.12.10"
+  update_summary: "Update the workshop website path"
+  updated_at: "Tue 01 Dec 2026 at 01:42:04 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -16,7 +16,7 @@ This is a mandatory scoped contract incorporated by [AGENTS.md](../../AGENTS.md)
 
 ## Theme and Slider Animation
 
-Preserve the approved behaviour in `website/lib/workshop-theme.mjs`, `website/lib/workshop-reveal.mjs` and `website/lib/workshop-toggle.mjs` unless the user explicitly requests a change. Mobile circle timing and card reveal rules were refined in website v26.0.97. The earlier established theme reference is website v26.0.94, local commit `0b21bf4` (radius motion established in v26.0.92, `0214582`).
+Preserve the approved behaviour in `ai-workshop-resources-website/lib/workshop-theme.mjs`, `ai-workshop-resources-website/lib/workshop-reveal.mjs` and `ai-workshop-resources-website/lib/workshop-toggle.mjs` unless the user explicitly requests a change. Mobile circle timing and card reveal rules were refined in website v26.0.97. The earlier established theme reference is website v26.0.94, local commit `0b21bf4` (radius motion established in v26.0.92, `0214582`).
 
 ### Circular Reveal
 

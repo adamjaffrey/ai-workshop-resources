@@ -3,9 +3,9 @@ name: repository-instructions
 description: Govern agent work and preview delivery in this repository.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.11.90"
-  update_summary: "Remove duplicate and outdated governance wording"
-  updated_at: "Fri 20 Nov 2026 at 11:37:14 am AEDT (+11:00)"
+  doc_revision: "26.12.91"
+  update_summary: "Update the workshop website path"
+  updated_at: "Tue 01 Dec 2026 at 01:42:03 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -19,9 +19,9 @@ metadata:
 
 ## Product Tracking
 
-- Treat `website/`, `business-dna-extractor/`, `create-dna-folder/`, `create-projects-folder/`, `system-blueprint-creator/` and `system-build-assistant/` as independent product development roots in this shared Git repository.
+- Treat `ai-workshop-resources-website/`, `business-dna-extractor/`, `create-dna-folder/`, `create-projects-folder/`, `system-blueprint-creator/` and `system-build-assistant/` as independent product development roots in this shared Git repository.
 - Every product owns `README.md`, `CHANGELOG.md` and `BACKLOG.md`, including every skill regardless of overlap with `SKILL.md`. The root documents cover only repository-wide concerns and index the products.
-- Record website builds only in `website/CHANGELOG.md`, using `website/VERSION.txt`. Never advance a skill version for website work or use a shared repository version.
+- Record website builds only in `ai-workshop-resources-website/CHANGELOG.md`, using `ai-workshop-resources-website/VERSION.txt`. Never advance a skill version for website work or use a shared repository version.
 - Preserve existing skill source paths during documentation-only work. The skills’ legacy `VERSION` files are not verified PGS artefact authorities. Each skill backlog records the separate migration to the PGS `package/<skill-name>/VERSION.txt` structure; do not silently treat a document revision or legacy file as a successful build.
 - Validate products separately. Validate the repository root as a document project with the website declared as a separate component. For a documentation-only change, validate the affected documents and changelog/backlog structure without inventing an artefact authority. Report existing legacy schema or packaging failures separately.
 - Maintain independent document revisions. Moving a governed document increments its document revision once; it does not renumber historical build entries or allocate an artefact version.
@@ -30,7 +30,7 @@ metadata:
 
 - Keep documentation-only changes light: review the text and diff, validate affected document metadata, and create the required local commit. Do not run website or browser tests, build the website, start or restart a preview server, change its password, or perform preview/LAN checks solely for a documentation change.
 - For documentation-only handoffs, provide the concise change summary, relevant document links and Build and Delivery status. Omit Local Preview and Local App Test Password unless the user explicitly requests a preview handoff. These exceptions override the general preview and handoff requirements below. A change that modifies executable website behaviour still requires the relevant software validation.
-- URL-reference prose is rendered in the Playground from `website/URL-REFERENCE.md`; wording-only corrections remain documentation-only and do not require rebuilding the hosted site unless publication is explicitly requested.
+- URL-reference prose is rendered in the Playground from `ai-workshop-resources-website/URL-REFERENCE.md`; wording-only corrections remain documentation-only and do not require rebuilding the hosted site unless publication is explicitly requested.
 
 ## Proportionate Testing
 
@@ -43,7 +43,7 @@ metadata:
 
 ## URL Reference Maintenance
 
-- Any future URL, hostname, redirect, query parameter, alias or canonical destination change must update both `website/URL-REFERENCE.md` and the Component Playground’s URL Reference tab in the same coherent change. The tab renders the Markdown document directly; keep that shared renderer and its route current, and verify both URL mappings and query parameter strings are represented when changing behaviour.
+- Any future URL, hostname, redirect, query parameter, alias or canonical destination change must update both `ai-workshop-resources-website/URL-REFERENCE.md` and the Component Playground’s URL Reference tab in the same coherent change. The tab renders the Markdown document directly; keep that shared renderer and its route current, and verify both URL mappings and query parameter strings are represented when changing behaviour.
 
 ## Scoped Instructions
 
@@ -52,12 +52,12 @@ This file owns repository-wide rules and routes detailed work to the contracts b
 | Work Area | Required Contract |
 |---|---|
 | Preview operation and every update handoff | [Preview and Delivery](docs/agent-guidance/delivery.md) |
-| URLs, public parameters, authentication, login UI or logo shortcut | [Authentication and Routing](docs/agent-guidance/authentication.md), plus [URL Reference](website/URL-REFERENCE.md) for the public mapping |
+| URLs, public parameters, authentication, login UI or logo shortcut | [Authentication and Routing](docs/agent-guidance/authentication.md), plus [URL Reference](ai-workshop-resources-website/URL-REFERENCE.md) for the public mapping |
 | Appearance, typography, icons, layout, focus, controls or Playground specimens | [Interface](docs/agent-guidance/interface.md) |
 | Theme transitions, selector movement or Resources card entrances | [Motion](docs/agent-guidance/motion.md), plus Interface for interaction/layout |
 | Anonymous login backdrops, geometry capture or Sites publication preparation | [Anonymous Backdrops](docs/agent-guidance/backdrops.md) |
 
-Keep cross-cutting policy here. Put precise implementation constraints and test matrices in the appropriate contract, and decision rationale in the single [Design Decision Log](website/DESIGN-DECISIONS.md). Read its relevant entry before changing an established design choice; record substantive new or revised decisions there in the same change as their owning rules, distinguishing known rationale from undocumented reasons. Use descriptive entry anchors; separate numbered ADR files are not required. Update the owning document instead of copying its rules into multiple places. Do not move active requirements into the decision log without retaining a mandatory contract and a discoverable link.
+Keep cross-cutting policy here. Put precise implementation constraints and test matrices in the appropriate contract, and decision rationale in the single [Design Decision Log](ai-workshop-resources-website/DESIGN-DECISIONS.md). Read its relevant entry before changing an established design choice; record substantive new or revised decisions there in the same change as their owning rules, distinguishing known rationale from undocumented reasons. Use descriptive entry anchors; separate numbered ADR files are not required. Update the owning document instead of copying its rules into multiple places. Do not move active requirements into the decision log without retaining a mandatory contract and a discoverable link.
 
 ## Following Established Conventions
 
@@ -90,7 +90,7 @@ Keep cross-cutting policy here. Put precise implementation constraints and test 
 
 ## Recent Interface Learnings
 
-These constraints are detailed in the [Interface contract](docs/agent-guidance/interface.md); their rationale is recorded in [Design Decision Log](website/DESIGN-DECISIONS.md).
+These constraints are detailed in the [Interface contract](docs/agent-guidance/interface.md); their rationale is recorded in [Design Decision Log](ai-workshop-resources-website/DESIGN-DECISIONS.md).
 
 - Mobile URL tables need consistent cell/code typography and scoped text-autosizing control. Use intrinsic table sizing and content-aware columns, not a universal narrow width: keep hostname Status and Owner unwrapped and give Effect a 36–44ch measure; retain useful alias wrapping and horizontal access.
 - Keep sticky heights and tab landing coordinates on whole CSS pixels and exclude the sticky region from scroll anchoring to prevent the first-scroll flicker.

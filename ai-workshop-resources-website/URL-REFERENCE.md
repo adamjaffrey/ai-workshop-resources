@@ -3,9 +3,9 @@ name: website-url-reference
 description: Define canonical website URLs, redirect aliases, query parameters and authentication behaviour.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.11.29"
-  update_summary: "Name the Day 1 prompt System Brick Builder"
-  updated_at: "Thu 12 Nov 2026 at 10:48:33 pm AEDT (+11:00)"
+  doc_revision: "26.12.30"
+  update_summary: "Relocate the workshop website project"
+  updated_at: "Tue 01 Dec 2026 at 01:42:04 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---

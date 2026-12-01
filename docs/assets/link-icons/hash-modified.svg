@@ -16,6 +16,6 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 User-approved Lucide derivative. Exact path export from
-website/lib/workshop-link-icons.mjs; runtime sizing and stroke are CSS/text dependent.
+ai-workshop-resources-website/lib/workshop-link-icons.mjs; runtime sizing and stroke are CSS/text dependent.
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="text-link-icon " data-icon-provider="lucide" data-icon-name="hash" data-icon-variant="hash-modified" data-icon-use="documentation-reference" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3 L14.5 21"/><path d="M4 16 L20 16"/><path d="M4 8 L20 8"/><path d="M9.5 3 L7.5 21"/></svg>

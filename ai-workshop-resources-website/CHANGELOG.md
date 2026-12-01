@@ -3,14 +3,35 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.11.362"
-  update_summary: "Refresh login backdrops for the resources publication"
-  updated_at: "Thu 12 Nov 2026 at 11:30:59 pm AEDT (+11:00)"
+  doc_revision: "26.12.363"
+  update_summary: "Record the local build from the renamed website folder"
+  updated_at: "Tue 01 Dec 2026 at 01:42:03 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.361 — 2026-12-01
+
+**Built at:** Tue 01 Dec 2026 at 01:44:27 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Rename the workshop website folder
+
+### Changed
+
+- Use `ai-workshop-resources-website/` in project links, preview commands and maintenance instructions.
+
+### Validation
+
+- Authentication and routing tests — all 27 passed.
+- Local Sites build — both placeholder tests passed and the built Worker contains the updated footer version.
 
 ## v26.11.360 — 2026-11-12
 

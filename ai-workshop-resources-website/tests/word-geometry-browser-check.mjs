@@ -1,4 +1,4 @@
-// Optional browser fixture: first run node website/_archive/preview-login.mjs.
+// Optional browser fixture: first run node ai-workshop-resources-website/_archive/preview-login.mjs.
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 const browser = await chromium.launch({channel: 'chrome', headless: true});

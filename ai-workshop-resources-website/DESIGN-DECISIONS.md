@@ -3,9 +3,9 @@ name: website-design-decisions
 description: Index website design decisions, their known rationale and owning rules.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.11.103"
-  update_summary: "Route root and home entry points to Day 1 Resources"
-  updated_at: "Thu 12 Nov 2026 at 04:03:43 pm AEDT (+11:00)"
+  doc_revision: "26.12.104"
+  update_summary: "Relocate the workshop website project"
+  updated_at: "Tue 01 Dec 2026 at 01:42:03 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -22,7 +22,7 @@ Separate numerically named ADR files are not required. Each descriptive heading 
 
 ## Source Coverage
 
-The current root [README.md](../README.md) was introduced at the independent-product tracking split (`24bb2aa`); there was no root README in its parent commit. It indexes the products rather than recording website visual choices. The older website decisions were in the root `CHANGELOG.md`. All 55 pre-split build entries were verified to be retained verbatim in [website/CHANGELOG.md](CHANGELOG.md), so the migrated history remains the source instead of being copied here again. The website README remains the primary narrative source; the historical entries below fill gaps and identify superseded iterations. This check covers the README and migrated build history, not every past chat or every CSS declaration.
+The current root [README.md](../README.md) was introduced at the independent-product tracking split (`24bb2aa`); there was no root README in its parent commit. It indexes the products rather than recording website visual choices. The older website decisions were in the root `CHANGELOG.md`. All 55 pre-split build entries were verified to be retained verbatim in [ai-workshop-resources-website/CHANGELOG.md](CHANGELOG.md), so the migrated history remains the source instead of being copied here again. The website README remains the primary narrative source; the historical entries below fill gaps and identify superseded iterations. This check covers the README and migrated build history, not every past chat or every CSS declaration.
 
 ## Maintenance
 

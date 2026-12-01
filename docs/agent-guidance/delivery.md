@@ -3,9 +3,9 @@ name: preview-and-delivery
 description: Specify preview operation, authentication expectations and exact handoff wording.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.11.6"
-  update_summary: "Route root and home entry points to Day 1 Resources"
-  updated_at: "Thu 12 Nov 2026 at 04:03:43 pm AEDT (+11:00)"
+  doc_revision: "26.12.7"
+  update_summary: "Update the workshop website path"
+  updated_at: "Tue 01 Dec 2026 at 01:42:04 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -24,7 +24,7 @@ Before every authorised Sites publication, freshly remeasure and update both Res
 
 - Every preview handoff includes canonical Main App and Playground links. Add an indented list beneath Playground for the specific pages or anchored sections worked on in the current chat turn, following Required Update Handoff. Include multiple destinations when relevant; do not choose unrelated subpages or carry forward old review links merely because they appeared earlier in the conversation. Always use the verified active Wi-Fi address and port for local links.
 
-- Start all user-facing local previews already signed in. Use `npm --prefix website run preview:phone` (automatic login enabled), or pass `{autoLogin:true}` to `createPhonePreview` for custom ports. Continue generating and displaying the process’s temporary test password. The local adapter must obtain a real session through the unchanged server-side login handler, using only its in-memory preview database and temporary credential; never add an authentication bypass to application handlers, production builds or hosted Sites. Keep low-level authentication tests explicit (`autoLogin:false`, the factory default). Keep `/ai-workshop-resources?login=false` available for inspecting the real login form, but provide its link only when the user explicitly requests it; local Log Out returns there. Verify a fresh browser opens Resources, the session endpoint recognises its cookie, logout invalidates it, and hosted access still requires authentication when changing this workflow.
+- Start all user-facing local previews already signed in. Use `npm --prefix ai-workshop-resources-website run preview:phone` (automatic login enabled), or pass `{autoLogin:true}` to `createPhonePreview` for custom ports. Continue generating and displaying the process’s temporary test password. The local adapter must obtain a real session through the unchanged server-side login handler, using only its in-memory preview database and temporary credential; never add an authentication bypass to application handlers, production builds or hosted Sites. Keep low-level authentication tests explicit (`autoLogin:false`, the factory default). Keep `/ai-workshop-resources?login=false` available for inspecting the real login form, but provide its link only when the user explicitly requests it; local Log Out returns there. Verify a fresh browser opens Resources, the session endpoint recognises its cookie, logout invalidates it, and hosted access still requires authentication when changing this workflow.
 
 - For every future preview handoff in this project, provide the active server’s reachable Wi-Fi/LAN IPv4 address and port, never `localhost`, `127.0.0.1` or another loopback address. Adam reviews on his phone. Bind the server to the network interface, verify both app and Playground URLs. Do not include routine “use the same Wi-Fi” reminders in messages or handoffs. Recheck the address and active process’s test password at each handoff. If LAN access is unavailable, explain the limitation rather than substituting a loopback link.
 
@@ -76,7 +76,7 @@ Use bold section labels, not Markdown heading markers. Put a blank line after ev
 | Publish (Sites) | No publication occurred for this update | `Not performed.` |
 | Publish (Sites) | Publication succeeded for this update | `Performed successfully.` |
 
-Read the website artefact version from `website/VERSION.txt` and the short commit hash from Git. A documentation-only update retains the current website version and must not add a build changelog entry. Never use “changed, new artefact produced”, “local.” or another shortened/paraphrased status. Push and publication are independent actions; report only what happened for this update, not a previous update’s delivery status.
+Read the website artefact version from `ai-workshop-resources-website/VERSION.txt` and the short commit hash from Git. A documentation-only update retains the current website version and must not add a build changelog entry. Never use “changed, new artefact produced”, “local.” or another shortened/paraphrased status. Push and publication are independent actions; report only what happened for this update, not a previous update’s delivery status.
 
 If a build, commit, push or publication failed or was blocked, replace that item’s success phrase with `Failed — REASON.` or `Blocked — REASON.` and report the actual current version/commit where applicable. If no commit occurred, use `Not performed.` for Commit; never present an older commit as this update’s commit. Do not use success wording for partial work.
 

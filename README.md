@@ -3,9 +3,9 @@ name: ai-workshop-resources
 description: Index independently maintained workshop products and their tracking.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.11.3"
-  update_summary: "Use current PGS terminology"
-  updated_at: "Fri 20 Nov 2026 at 11:45:07 am AEDT (+11:00)"
+  doc_revision: "26.12.4"
+  update_summary: "Update the workshop website path"
+  updated_at: "Tue 01 Dec 2026 at 01:42:03 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -18,7 +18,7 @@ This repository contains six independently maintained products: the workshop web
 
 | Product | Changelog | Backlog |
 |---|---|---|
-| [Workshop Website](website/README.md) | [website/CHANGELOG.md](website/CHANGELOG.md) | [website/BACKLOG.md](website/BACKLOG.md) |
+| [Workshop Website](ai-workshop-resources-website/README.md) | [ai-workshop-resources-website/CHANGELOG.md](ai-workshop-resources-website/CHANGELOG.md) | [ai-workshop-resources-website/BACKLOG.md](ai-workshop-resources-website/BACKLOG.md) |
 | [Business DNA Extractor](business-dna-extractor/README.md) | [business-dna-extractor/CHANGELOG.md](business-dna-extractor/CHANGELOG.md) | [business-dna-extractor/BACKLOG.md](business-dna-extractor/BACKLOG.md) |
 | [Create DNA Folder](create-dna-folder/README.md) | [create-dna-folder/CHANGELOG.md](create-dna-folder/CHANGELOG.md) | [create-dna-folder/BACKLOG.md](create-dna-folder/BACKLOG.md) |
 | [Create Projects Folder](create-projects-folder/README.md) | [create-projects-folder/CHANGELOG.md](create-projects-folder/CHANGELOG.md) | [create-projects-folder/BACKLOG.md](create-projects-folder/BACKLOG.md) |
@@ -27,12 +27,22 @@ This repository contains six independently maintained products: the workshop web
 
 ## Website Design Decisions
 
-The [Website Design Decision Log](website/DESIGN-DECISIONS.md) indexes visual and interaction decisions, their known rationale and owning rules. It draws primarily on the website README and includes the earlier website history migrated from the root changelog. Current requirements remain in [AGENTS.md](AGENTS.md) and its scoped contracts.
+The [Website Design Decision Log](ai-workshop-resources-website/DESIGN-DECISIONS.md) indexes visual and interaction decisions, their known rationale and owning rules. It draws primarily on the website README and includes the earlier website history migrated from the root changelog. Current requirements remain in [AGENTS.md](AGENTS.md) and its scoped contracts.
 
 ## Tracking Boundaries
 
 The root [CHANGELOG.md](CHANGELOG.md) and [BACKLOG.md](BACKLOG.md) cover only repository-wide work. There is no combined repository artefact version. [AGENTS.md](AGENTS.md) contains shared instructions.
 
-The website retains its existing `website/VERSION.txt` and complete build history. Each skill has independent development tracking; its README describes legacy version evidence and the remaining PGS packaging migration. This documentation-only split preserves source and installation paths and does not create a software build.
+The website retains its existing `ai-workshop-resources-website/VERSION.txt` and complete build history. Each skill has independent development tracking; its README describes legacy version evidence and the remaining PGS packaging migration. This documentation-only split preserves source and installation paths and does not create a software build.
 
 Every governed document has its own `metadata.doc_revision`. Never synchronise document revisions with product artefact versions, or increment one product because another changed. Cross-product changes update only the affected products and may share one coherent local Git commit.
+
+## PGS Validation
+
+Run both checks from the repository root.
+
+```sh
+pgs_validator="$HOME/projects/project-governance-system/package/project-governance-system/scripts/validate_project.py"
+python3 "$pgs_validator" --project-root . --project-kind documents --component-root ai-workshop-resources-website
+python3 "$pgs_validator" --project-root ai-workshop-resources-website --project-kind application
+```

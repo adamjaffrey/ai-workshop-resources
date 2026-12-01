@@ -1,4 +1,4 @@
-// Optional browser fixture: first run node website/_archive/preview-login.mjs.
+// Optional browser fixture: first run node ai-workshop-resources-website/_archive/preview-login.mjs.
 // Generate both standalone previews before running. Uses installed Chrome.
 import assert from 'node:assert/strict';
 const {chromium} = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');

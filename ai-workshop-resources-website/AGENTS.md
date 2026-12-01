@@ -3,9 +3,9 @@ name: workshop-website-instructions
 description: Govern work on the independently versioned workshop website.
 metadata:
   schema: "pgs/document/v4"
-  version: "26.11.3"
-  update_summary: "Standardise the PGS authority wording"
-  updated_at: "Fri 20 Nov 2026 at 11:33:35 am AEDT (+11:00)"
+  version: "26.12.4"
+  update_summary: "Relocate the workshop website project"
+  updated_at: "Tue 01 Dec 2026 at 01:42:03 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
