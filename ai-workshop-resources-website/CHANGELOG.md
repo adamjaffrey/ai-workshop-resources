@@ -3,14 +3,36 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.363"
-  update_summary: "Record the local build from the renamed website folder"
-  updated_at: "Tue 01 Dec 2026 at 01:42:03 pm AEDT (+11:00)"
+  doc_revision: "26.12.364"
+  update_summary: "Record the refreshed login backdrops for Sites publication"
+  updated_at: "Fri 11 Dec 2026 at 03:44:01 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.362 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 03:44:01 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Refresh both login backdrops for Sites publication
+
+### Changed
+
+- Remeasure the Resources and Colours login backdrops at all five capture widths.
+
+### Validation
+
+- Backdrop capture checks — passed at all five widths for both destinations.
+- Authentication and placeholder tests — passed.
+- Production build — passed with the updated footer version.
 
 ## v26.12.361 — 2026-12-01
 
