@@ -3,14 +3,34 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.404"
-  update_summary: "Match each Resources login backdrop to its workshop"
-  updated_at: "Sat 12 Dec 2026 at 12:06:46 am AEDT (+11:00)"
+  doc_revision: "26.12.405"
+  update_summary: "Add step headings to installation prompts"
+  updated_at: "Sat 12 Dec 2026 at 12:12:10 am AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.403 — 2026-12-12
+
+**Built at:** Sat 12 Dec 2026 at 12:12:10 am AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Add step headings to installation prompts
+
+### Changed
+
+- Start each prompt with its numbered step title and remove the hard-break spaces and associated instructions from the status templates.
+
+### Validation
+
+- Complete prompt comparison for both agents on both pages, browser clipboard checks and website build — passed.
 
 ## v26.12.402 — 2026-12-12
 
