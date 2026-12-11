@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {runInNewContext} from 'node:vm';
 import {resourcePage} from '../lib/workshop-resource-page.mjs';
-import {dayOneResourcePage, dayOnePrompt} from '../lib/workshop-day-one-page.mjs';
+import {dayOneResourcePage} from '../lib/workshop-day-one-page.mjs';
 
 const location = new URL('http://192.0.2.1:8788');
 function promptFrom(html) {
@@ -31,6 +31,7 @@ test('all installation prompts share simple Node setup and a fresh-terminal chec
     const dayOne = promptFrom(dayOneResourcePage);
     assert.equal(dayOne('nodejs-setup', agent), render('nodejs-setup', agent));
     assert.equal(dayOne('python-setup', agent), render('python-setup', agent));
-    assert.equal(dayOne('system-brick-builder', agent), dayOnePrompt);
+    const brick=dayOne('system-brick-builder', agent);
+    assert.equal(brick, render('system-blueprint-creator', agent).replaceAll('system-blueprint-creator','system-brick-builder').replaceAll('System Blueprint Creator','System Brick Builder'));
   }
 });

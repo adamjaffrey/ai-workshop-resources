@@ -3,14 +3,34 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.397"
-  update_summary: "Align workshop prompts and repair the Typography preview"
-  updated_at: "Fri 11 Dec 2026 at 10:39:29 pm AEDT (+11:00)"
+  doc_revision: "26.12.398"
+  update_summary: "Install System Brick Builder from the current workshop page"
+  updated_at: "Fri 11 Dec 2026 at 10:46:18 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.396 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 10:46:18 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Install System Brick Builder from the current workshop page
+
+### Changed
+
+- Restore the workshop installation introduction and use the shared skill installer, verification and invocation instructions for Step 3.
+
+### Validation
+
+- Website build, both agent modes and copied installer prompts — passed.
 
 ## v26.12.395 — 2026-12-11
 

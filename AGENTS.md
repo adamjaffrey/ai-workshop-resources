@@ -3,9 +3,9 @@ name: repository-instructions
 description: Govern agent work and preview delivery in this repository.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.93"
-  update_summary: "Identify the original workshop’s canonical route"
-  updated_at: "Fri 11 Dec 2026 at 07:42:20 pm AEDT (+11:00)"
+  doc_revision: "26.12.94"
+  update_summary: "Register System Brick Builder as a packaged skill"
+  updated_at: "Fri 11 Dec 2026 at 10:46:18 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -19,11 +19,11 @@ metadata:
 
 ## Product Tracking
 
-- Treat `ai-workshop-resources-website/`, `business-dna-extractor/`, `create-dna-folder/`, `create-projects-folder/`, `system-blueprint-creator/` and `system-build-assistant/` as independent product development roots in this shared Git repository.
+- Treat `ai-workshop-resources-website/`, `business-dna-extractor/`, `create-dna-folder/`, `create-projects-folder/`, `system-blueprint-creator/`, `system-build-assistant/` and `system-brick-builder/` as independent product development roots in this shared Git repository.
 - Every product owns `README.md`, `CHANGELOG.md` and `BACKLOG.md`, including every skill regardless of overlap with `SKILL.md`. The root documents cover only repository-wide concerns and index the products.
 - Record website builds only in `ai-workshop-resources-website/CHANGELOG.md`, using `ai-workshop-resources-website/VERSION.txt`. Never advance a skill version for website work or use a shared repository version.
-- Preserve existing skill source paths during documentation-only work. The skills’ legacy `VERSION` files are not verified PGS artefact authorities. Each skill backlog records the separate migration to the PGS `package/<skill-name>/VERSION.txt` structure; do not silently treat a document revision or legacy file as a successful build.
-- Validate products separately. Validate the repository root as a document project with the website declared as a separate component. For a documentation-only change, validate the affected documents and changelog/backlog structure without inventing an artefact authority. Report existing legacy schema or packaging failures separately.
+- Preserve existing skill source paths during documentation-only work. The legacy skills’ `VERSION` files are not verified PGS artefact authorities. Each legacy skill backlog records the separate migration to the PGS `package/<skill-name>/VERSION.txt` structure; do not silently treat a document revision or legacy file as a successful build.
+- Validate products separately. Validate the repository root as a document project with the website declared as a separate component and the packaged skill validated in its own scope, using the [documented checks](README.md#pgs-validation). For a documentation-only change, validate the affected documents and changelog/backlog structure without inventing an artefact authority. Report existing legacy schema or packaging failures separately.
 - Maintain independent document revisions. Moving a governed document increments its document revision once; it does not renumber historical build entries or allocate an artefact version.
 
 ## Documentation-Only Updates

@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import {once} from 'node:events';
 import {chromium,webkit} from 'playwright';
 import {createPhonePreview} from '../scripts/phone-preview.mjs';
-import {dayOnePrompt} from '../lib/workshop-day-one-page.mjs';
 const {server,password}=createPhonePreview({autoLogin:true});
 server.listen(0,'127.0.0.1');await once(server,'listening');
 const origin='http://127.0.0.1:'+server.address().port;
@@ -21,7 +20,7 @@ try {
     assert.equal(await page.locator('a.page-title-link').getAttribute('href'),'/ai-workshop-resources');
     assert.equal(await page.locator('.step-row').count(),3);
     assert.equal(await page.locator('.step-row').nth(2).locator('h3').innerText(),'System Brick Builder');
-    assert.equal(await page.locator('.step-row').nth(2).locator('.slug').innerText(),'system-brick-builder');
+    assert.equal(await page.locator('.step-row').nth(2).locator('.slug').innerText(),'$system-brick-builder');
     const dayOneSetup = new Map();
     async function copySetup(id) {
      await page.locator('[data-copy="'+id+'"]').evaluate(button=>button.click());
@@ -46,13 +45,14 @@ try {
      if(await choice.getAttribute('aria-pressed')!=='true')await choice.click();
      await page.waitForFunction(agent=>document.querySelector('[data-agent="'+agent+'"]').getAttribute('aria-pressed')==='true',agent);
      dayOneSetup.set(agent,[await copySetup('nodejs-setup'),await copySetup('python-setup')]);
-     assert.deepEqual(await page.locator('.slug').allTextContents(),['nodejs-setup','python-setup','system-brick-builder']);
+     assert.deepEqual(await page.locator('.slug').allTextContents(),['nodejs-setup','python-setup',(agent==='codex'?'$':'/')+'system-brick-builder']);
      const brick=page.locator('.step-row').nth(2);
-     assert.equal(await brick.locator('.code-label').textContent(),'Use with '+(agent==='codex'?'Codex':'Claude Code'));
-     assert.equal(await brick.locator('[data-copy]').getAttribute('aria-label'),'Copy System Brick Builder Prompt');
-     assert.equal(await page.locator('#system-brick-builder').textContent(),dayOnePrompt);
-     await page.locator('[data-copy="system-brick-builder"]').click();
-     assert.equal(await page.evaluate(()=>window.copied),dayOnePrompt);
+     assert.equal(await brick.locator('.code-label').textContent(),'Install with '+(agent==='codex'?'Codex':'Claude Code'));
+     assert.equal(await brick.locator('[data-copy]').getAttribute('aria-label'),'Copy System Brick Builder Installation Prompt');
+     const prompt=await copySetup('system-brick-builder');
+     assert.ok(prompt.includes('--skill system-brick-builder --agent '+agent+' --global --yes'));
+     assert.ok(prompt.includes('✅ **DONE:** System Brick Builder is installed.'));
+     assert.ok(prompt.includes(agent==='codex'?'a dollar sign (`$`)':'a forward slash (`/`)'));
     }
     await page.locator('[data-anchor="step-3-system-brick-builder"]').click();
     assert.match(await page.evaluate(()=>window.copied),/\/ai-workshop-resources(?:\?[^#]*)?#step-3-system-brick-builder$/);
@@ -62,7 +62,6 @@ try {
     assert.equal(await page.locator('.step-row').count(),4);
     assert.equal(await page.locator('.step-purpose').nth(3).innerText(),'Install the Skill');
     await checkRows();
-    assert.notEqual(await page.locator('#system-blueprint-creator').textContent(),dayOnePrompt);
     for(const agent of ['codex','claude-code']){
      const choice=page.locator('[data-agent="'+agent+'"]');
      if(await choice.getAttribute('aria-pressed')!=='true')await choice.click();
@@ -99,7 +98,7 @@ try {
     await page.locator('#workshop-password').fill(password);
     await page.locator('#access-form button[type="submit"]').click();
     await page.waitForURL('**/ai-workshop-resources?theme=dark#step-3-system-brick-builder');
-    assert.equal(await page.locator('#system-brick-builder').textContent(),dayOnePrompt);
+    assert.match(await page.locator('#system-brick-builder').textContent(),/--skill system-brick-builder --agent/);
     await page.goto(origin+'/ai-workshop-resources#step-4');
     await page.waitForTimeout(200);
     assert.deepEqual(errors,[]);

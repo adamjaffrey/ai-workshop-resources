@@ -1,0 +1,4 @@
+interface:
+  display_name: "System Brick Builder"
+  short_description: "Build the first working component of an AI system"
+  default_prompt: "Use $system-brick-builder to help me build the first working component of my AI system."
