@@ -3,14 +3,35 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.365"
-  update_summary: "Clarify when workshop installation prompts ask participants to act"
-  updated_at: "Fri 11 Dec 2026 at 04:10:39 pm AEDT (+11:00)"
+  doc_revision: "26.12.366"
+  update_summary: "Explain installation permission requests in plain English"
+  updated_at: "Fri 11 Dec 2026 at 04:43:59 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.364 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 04:43:59 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Explain installation permission requests in plain English
+
+### Changed
+
+- Ask the agent to explain the specific change in the built-in permission request and wait for approval.
+
+### Validation
+
+- Generated prompts — passed for all three steps in Codex and Claude Code, including the approval wording and exact success messages.
+- Production build — passed with the updated wording and version.
 
 ## v26.12.363 — 2026-12-11
 
