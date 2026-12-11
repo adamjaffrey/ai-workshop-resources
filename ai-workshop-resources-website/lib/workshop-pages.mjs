@@ -2,6 +2,8 @@ import {playgroundPlaceholder,playgroundPlaceholderStyles,playgroundPlaceholderS
 import {playgroundFavicon} from './workshop-playground-brand.mjs';
 import {javascriptNotice} from './workshop-javascript-notice.mjs';
 import {playgroundShortcutScript,resourcesShortcutScript} from './workshop-playground-shortcut.mjs';
+import {dayOneResourcePage} from './workshop-day-one-page.mjs';
+import originalGeometry from './workshop-v1-placeholder.generated.json' with {type:'json'};
 import {synchroniseLoginLayout} from './workshop-placeholder.mjs';
 import {resourcePage} from './workshop-resource-page.mjs';
 import {withTheme} from './workshop-theme.mjs';
@@ -10,7 +12,9 @@ const loginTemplate = withTheme("<!doctype html>\n<html lang=\"en-AU\" class=\"i
 export {resourcePage} from './workshop-resource-page.mjs';
 
 const withPlaygroundShortcut=(html,shortcut=playgroundShortcutScript)=>html.replace('</head>','<style>'+playgroundPlaceholderStyles+'</style></head>').replace('</body>','<script nonce="__NONCE__">'+shortcut+playgroundPlaceholderScript+'</script></body>');
-export const loginPage = withPlaygroundShortcut(synchroniseLoginLayout(loginTemplate.replace('<title>AI Implementation Workshop Resources</title>','<title>AI Workshop Resources</title>'), resourcePage));
+const resourcesLoginTemplate = loginTemplate.replace('<title>AI Implementation Workshop Resources</title>','<title>AI Workshop Resources</title>');
+export const loginPage = withPlaygroundShortcut(synchroniseLoginLayout(resourcesLoginTemplate, dayOneResourcePage));
+export const originalLoginPage = withPlaygroundShortcut(synchroniseLoginLayout(resourcesLoginTemplate, resourcePage, {capture:originalGeometry}));
 
 // Every Playground route uses the measured Components backdrop and the shared login panel.
 export const playgroundLoginPage = withPlaygroundShortcut(synchroniseLoginLayout(loginTemplate.replace('<title>AI Implementation Workshop Resources</title>','<title>Component Playground</title>').replace(/<link rel="icon"[^>]*>/,playgroundFavicon), resourcePage, {blankBackground:true}).replace('<main class="page-placeholder" aria-hidden="true"></main>',playgroundPlaceholder()),resourcesShortcutScript);

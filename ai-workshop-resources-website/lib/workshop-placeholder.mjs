@@ -36,13 +36,13 @@ ${backdropIconCSS}
 
 export const placeholderStyles = placeholderBaseStyles + (geometry.metricCSS || '');
 
-export function synchroniseLoginLayout(login, resources, {blankBackground=false}={}) {
+export function synchroniseLoginLayout(login, resources, {blankBackground=false, capture=geometry}={}) {
   // Retain every source layout layer (including sticky controls and the footer).
   const resourceStyles = resources.match(/<style\b[^>]*>[\s\S]*?<\/style>/g)?.join('');
   if (!resourceStyles) throw new Error('Resource styles missing');
   const gateStyles = login.match(/<style>([\s\S]*?)<\/style>/)?.[1];
   if (!gateStyles) throw new Error('Login panel styles missing');
-  return login.replace(/<style>[\s\S]*?<\/style>/, resourceStyles + `<style>${gateStyles}${placeholderStyles}</style>`)
+  return login.replace(/<style>[\s\S]*?<\/style>/, resourceStyles + `<style>${gateStyles}${placeholderBaseStyles}${capture.metricCSS || ''}</style>`)
     .replace('</body>', `<script nonce="__NONCE__">${footerLayoutScript}</script></body>`)
-    .replace(/<main\b[^>]*>[\s\S]*?<\/main>/, blankBackground ? '<main class="page-placeholder" aria-hidden="true"></main>' : placeholderFromPage(resources));
+    .replace(/<main\b[^>]*>[\s\S]*?<\/main>/, blankBackground ? '<main class="page-placeholder" aria-hidden="true"></main>' : capture.markup);
 }

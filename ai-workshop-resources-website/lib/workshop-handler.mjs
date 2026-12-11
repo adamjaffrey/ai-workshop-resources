@@ -3,7 +3,7 @@ import {playgroundPlaceholderDocument} from './workshop-playground-placeholder.m
 import {isPlaygroundPath,isResourcesPath,resourcesRoot,resourcesV1Root,canonicalRedirect} from './workshop-playground-routes.mjs';
 import { randomBytes, createHash, createHmac, scryptSync, timingSafeEqual } from 'node:crypto';
 import {loginMessages, loginRetryMessage, loginControlLabels} from './workshop-login-messages.mjs';
-import { loginPage, playgroundLoginPage, resourcePage } from './workshop-pages.mjs';
+import { loginPage, originalLoginPage, playgroundLoginPage, resourcePage } from './workshop-pages.mjs';
 
 export const SESSION_SECONDS = 7 * 24 * 60 * 60;
 export const COOKIE = '__Host-workshop_session';
@@ -86,7 +86,7 @@ export async function handleRequest(request, env, now = Date.now(), options = {}
       'Content-Security-Policy':"default-src 'none'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'none'; frame-src 'self' about:; base-uri 'none'; form-action 'none'; frame-ancestors 'self'",
     });
   }
-  const destinationLoginPage=isPlaygroundPath(path)?playgroundLoginPage:path===resourcesV1Root?loginPage.replace('href="/ai-workshop-resources"', `href="${resourcesV1Root}"`):loginPage;
+  const destinationLoginPage=isPlaygroundPath(path)?playgroundLoginPage:path===resourcesV1Root?originalLoginPage.replace('href="/ai-workshop-resources"', `href="${resourcesV1Root}"`):loginPage;
   const unavailable = () => {
     const message = loginMessages.service;
     if (request.method === 'POST' || path === '/auth/session') return json({error:message},503);

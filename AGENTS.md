@@ -3,9 +3,9 @@ name: repository-instructions
 description: Govern agent work and preview delivery in this repository.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.94"
-  update_summary: "Register System Brick Builder as a packaged skill"
-  updated_at: "Fri 11 Dec 2026 at 10:46:18 pm AEDT (+11:00)"
+  doc_revision: "26.12.95"
+  update_summary: "Match each Resources login backdrop to its workshop"
+  updated_at: "Sat 12 Dec 2026 at 12:06:46 am AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -86,7 +86,7 @@ Keep cross-cutting policy here. Put precise implementation constraints and test 
 - Give every distinct Playground section and subsection a unique heading icon. An icon may appear in only one section/subsection heading and, optionally, once in the tab bar; each tab’s first heading must use that tab’s icon. Follow the Interface contract for inventory verification and catalogue metadata.
 - Use CMOS 18 title case for headings and control labels, with the categories and grammatical rules in Interface. Preserve literal identifiers, code and official names.
 - Only agent/theme selectors and Playground segmented selectors may stretch on press/hold. Ordinary buttons and disclosures must not inherit that animation. Preserve accessible focus, keyboard access and theme-aware hover states.
-- Internal builds and local previews reuse saved backdrop geometry. Before every authorised Sites publication, freshly remeasure and update both login backdrops (Resources and Colours), regardless of whether layout changes are apparent. Follow the Backdrops contract for capture, validation and committing the publication candidate.
+- Internal builds and local previews reuse saved backdrop geometry. Before every authorised Sites publication, freshly remeasure and update the current Resources, original Resources and Colours login backdrops, regardless of whether layout changes are apparent. Follow the Backdrops contract for capture, validation and committing the publication candidate.
 
 ## Recent Interface Learnings
 

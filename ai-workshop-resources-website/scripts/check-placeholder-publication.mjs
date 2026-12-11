@@ -16,7 +16,7 @@ const files=git('ls-tree','-r','--name-only',commit).split('\n').filter(p=>/^(li
 const changed=files.filter(p=>!existsSync(resolve(root,p))||!readFileSync(resolve(root,p)).equals(readFileSync(resolve(source,p))));
 const added=execFileSync('git',['ls-files','--others','--exclude-standard','--cached',root],{encoding:'utf8'}).trim().split('\n').map(p=>relative(root,resolve(p))).filter(p=>/^(lib|scripts|public|app|build)\//.test(p)&&!files.includes(p));
 console.log('Confirmed published source:',commit);console.log('Review changes for visible Resources or Components layout:',[...new Set([...changed,...added])]);
-for(const [file,revision] of [['workshop-placeholder.generated.json',placeholderLayoutRevision],['workshop-playground-placeholder.generated.json',playgroundPlaceholderLayoutRevision]]){
+for(const [file,revision] of [['workshop-placeholder.generated.json',placeholderLayoutRevision],['workshop-v1-placeholder.generated.json',placeholderLayoutRevision],['workshop-playground-placeholder.generated.json',playgroundPlaceholderLayoutRevision]]){
  const saved=JSON.parse(readFileSync(new URL('../lib/'+file,import.meta.url)));
  if(saved.layoutRevision!==revision)throw Error(`${file} is stale for publication. Measure this affected backdrop after final layout edits.`);
  console.log(file+': saved revision '+revision);

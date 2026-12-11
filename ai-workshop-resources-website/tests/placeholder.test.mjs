@@ -1,5 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {dayOneResourcePage} from '../lib/workshop-day-one-page.mjs';
+import {originalLoginPage} from '../lib/workshop-pages.mjs';
 import {placeholderLayoutRevision} from '../lib/workshop-layout.mjs';
 import {placeholderFromPage} from '../lib/workshop-placeholder.mjs';
 import {loginPage, resourcePage} from '../lib/workshop-pages.mjs';
@@ -10,8 +12,9 @@ test('login inherits current CSS and measured geometry; internal builds reuse sa
   const steps = html => (html.match(/class="step-row"/g) || []).length;
   assert.equal(steps(loginPage), steps(geometry.markup));
   if (geometry.layoutRevision === placeholderLayoutRevision) {
-    assert.equal(steps(loginPage), steps(resourcePage));
+    assert.equal(steps(loginPage), steps(dayOneResourcePage));
   }
+  assert.equal(steps(originalLoginPage), steps(resourcePage));
   assert.equal(placeholderFromPage(resourcePage, geometry.layoutRevision + 1),geometry.markup);
   assert.equal(placeholderFromPage(resourcePage + '<script>/* non-layout change */</script>'), geometry.markup);
 });

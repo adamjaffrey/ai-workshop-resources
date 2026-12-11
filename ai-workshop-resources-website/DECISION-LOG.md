@@ -3,9 +3,9 @@ name: website-design-decisions
 description: Index website design decisions, their known rationale and owning rules.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.112"
-  update_summary: "Record retirement of the unused installer downloads"
-  updated_at: "Fri 11 Dec 2026 at 10:27:06 pm AEDT (+11:00)"
+  doc_revision: "26.12.113"
+  update_summary: "Match each Resources login backdrop to its workshop"
+  updated_at: "Sat 12 Dec 2026 at 12:06:46 am AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -750,7 +750,7 @@ All Lucide icons and the two Lobe agent logos use cached visible bounds, includi
 
 ## Fresh Login Backdrops Before Every Sites Publication
 
-**Decision:** Every authorised Sites publication requires fresh measurement and updated saved geometry for both Resources and Colours login backdrops, followed by validation and inclusion in the committed publication candidate. Apparent layout stability is no exemption. Internal builds and local previews continue to reuse saved geometry.
+**Decision:** Every authorised Sites publication requires fresh measurement and updated saved geometry for both Resources login backdrops and the Colours login backdrop, followed by validation and inclusion in the committed publication candidate. Apparent layout stability is no exemption. Internal builds and local previews continue to reuse saved geometry.
 
 **Reason:** Adam explicitly replaced the conditional layout-change trigger with a consistent publication requirement so backdrop refreshes cannot be overlooked. This supersedes earlier decisions limiting publication captures to affected layouts; source-baseline verification remains useful for review rather than deciding whether to capture.
 

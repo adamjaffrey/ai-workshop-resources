@@ -3,9 +3,9 @@ name: preview-and-delivery
 description: Specify preview operation, authentication expectations and exact handoff wording.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.8"
-  update_summary: "Update local and hosted Resources destinations"
-  updated_at: "Fri 11 Dec 2026 at 07:38:04 pm AEDT (+11:00)"
+  doc_revision: "26.12.9"
+  update_summary: "Match each Resources login backdrop to its workshop"
+  updated_at: "Sat 12 Dec 2026 at 12:06:46 am AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -16,7 +16,7 @@ This is a mandatory scoped contract incorporated by [AGENTS.md](../../AGENTS.md)
 
 ## Sites Publication Preparation
 
-Before every authorised Sites publication, freshly remeasure and update both Resources and Colours login backdrops, regardless of apparent layout changes. Follow [Anonymous Backdrops](backdrops.md#blur-placeholder-geometry) for capture, validation and committing the candidate before push/package/deploy. Ordinary internal builds and documentation-only handoffs without publication retain their existing lightweight workflow.
+Before every authorised Sites publication, freshly remeasure and update both Resources login backdrops and the Colours login backdrop, regardless of apparent layout changes. Follow [Anonymous Backdrops](backdrops.md#blur-placeholder-geometry) for capture, validation and committing the candidate before push/package/deploy. Ordinary internal builds and documentation-only handoffs without publication retain their existing lightweight workflow.
 
 ## Preview Operation
 
