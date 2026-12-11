@@ -3,14 +3,35 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.394"
-  update_summary: "Update the System Build Assistant card description"
-  updated_at: "Fri 11 Dec 2026 at 08:20:57 pm AEDT (+11:00)"
+  doc_revision: "26.12.395"
+  update_summary: "Shorten setup descriptions and clarify the build assistant’s role"
+  updated_at: "Fri 11 Dec 2026 at 10:19:36 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.393 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 10:19:36 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Shorten setup descriptions and clarify the build assistant’s role
+
+### Changed
+
+- Give the Node.js and Python cards the same installation-check wording on both workshop pages.
+- Describe how System Build Assistant suggests an approach and helps build the first working version once the participant agrees.
+
+### Validation
+
+- Website build and exact-text browser checks of all five affected card placements — passed.
 
 ## v26.12.392 — 2026-12-11
 
