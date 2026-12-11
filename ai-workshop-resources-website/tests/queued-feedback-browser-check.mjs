@@ -6,7 +6,7 @@ try{for(const engine of [chromium,webkit].filter(e=>!process.env.ENGINE||e.name(
  const browser=await engine.launch(engine===chromium?{channel:'chrome',headless:true}:{headless:true});
  try{for(const width of [390,1440].filter(w=>!process.env.WIDTH||w===Number(process.env.WIDTH))){
  const p=await browser.newPage({viewport:{width,height:1000},...(width===390?{isMobile:true,hasTouch:true}:{})}),errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.goto(origin+'/ai-workshop-resources');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
+ await p.goto(origin+'/ai-workshop-resources-v1');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
  for(const group of ['.controls .toggle','.theme-toggle']){
   await p.keyboard.press('Tab');await p.locator(group+' button[aria-pressed=true]').focus();
   const selected=await p.locator(group+' button[aria-pressed=true]').getAttribute('aria-label');

@@ -3,9 +3,9 @@ name: website-design-decisions
 description: Index website design decisions, their known rationale and owning rules.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.109"
-  update_summary: "Simplify Node setup to one fresh-terminal check"
-  updated_at: "Fri 11 Dec 2026 at 06:57:19 pm AEDT (+11:00)"
+  doc_revision: "26.12.110"
+  update_summary: "Record the new main Resources destination"
+  updated_at: "Fri 11 Dec 2026 at 07:38:04 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -13,6 +13,14 @@ metadata:
 # Decision Log
 
 This log records decisions about the AI Workshop Resources Website and the reasons for them.
+
+## 2026-12-11 — Make System Brick Builder the Main Resources Page
+
+**Decision:** Both pages use the heading AI Workshop Resources. The unversioned address serves the three-step workshop. The original four-step workshop has its own v1 address.
+
+**Rationale:** The main address opens the current workshop. A separate address keeps the original four-step sequence available.
+
+**Current guidance:** General Resources links follow the main address. Each page owns its numbered and descriptive step links. See the [URL Reference](URL-REFERENCE.md#resource-anchors).
 
 ## 2026-12-11 — Verify Node in a Fresh Terminal
 

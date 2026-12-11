@@ -1,3 +1,4 @@
+import {resourcesRoot} from './workshop-playground-routes.mjs';
 import {renderResourcePage} from './workshop-resource-page.mjs';
 
 export const dayOnePrompt = `## Task
@@ -31,9 +32,7 @@ Keep the first build tightly scoped. Defer additional features, integrations and
 Ask further questions only when the answers are essential to making progress.`;
 
 // Derive the variant from the complete shared page so styles and interactions stay in parity.
-export const dayOneResourcePage = renderResourcePage(['step-1-node-js-setup', 'step-2-python-setup', 'step-3-system-brick-builder'])
- .replaceAll('AI Workshop Resources', 'Day 1 Resources')
- .replaceAll('/ai-workshop-resources', '/day-1-resources')
+export const dayOneResourcePage = renderResourcePage(['step-1-node-js-setup', 'step-2-python-setup', 'step-3-system-brick-builder'], resourcesRoot)
  .replace(/<section class="step-row" aria-labelledby="step-4">[\s\S]*?<\/section>/, '')
  .replace('function installationPrompt(skill, agent) {',
   'function installationPrompt(skill, agent) {\n      if (skill === \'system-blueprint-creator\') return ' + JSON.stringify(dayOnePrompt) + ';')

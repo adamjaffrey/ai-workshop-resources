@@ -3,9 +3,9 @@ name: authentication-and-routing
 description: Preserve canonical routing, login states and the hidden navigation shortcut.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.12"
-  update_summary: "Update the workshop website path"
-  updated_at: "Tue 01 Dec 2026 at 01:42:04 pm AEDT (+11:00)"
+  doc_revision: "26.12.13"
+  update_summary: "Point step links to their owning Resources page"
+  updated_at: "Fri 11 Dec 2026 at 07:38:04 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -22,7 +22,7 @@ Site-wide GET/HEAD requests remove a leading `www.` hostname and lowercase the p
 
 ## Resources Step Fragments
 
-Resources step anchors and short aliases are listed in [URL Reference](../../ai-workshop-resources-website/URL-REFERENCE.md#resources-aliases). Resolve recognised fragments in the client: fragments are not sent to the server, so their alias rewrites use `history.replaceState`, not HTTP redirects. Preserve the current path/query during alias rewrites, retain fragments through JavaScript login, and leave unknown fragments alone. Copied links use the canonical Resources path and descriptive fragment, retain the current query except `login`, and never initiate scrolling. Handle initial loads, reloads, history restoration and same-document re-entry of an unchanged recognised fragment; use the Navigation API where supported because unchanged fragments do not emit `hashchange`. Handle both push and replacement navigation; suppress only the controller’s own history rewrite and ignore query-only preference updates. Canonicalise short aliases after an intercepted transition finishes, because changing history during it aborts the transition. Follow [Resources Anchor Arrival](motion.md#resources-anchor-arrival) for positioning.
+Resources step anchors and short aliases are listed in [URL Reference](../../ai-workshop-resources-website/URL-REFERENCE.md#resource-anchors). Resolve recognised fragments in the client: fragments are not sent to the server, so their alias rewrites use `history.replaceState`, not HTTP redirects. Preserve the current path/query during alias rewrites, retain fragments through JavaScript login, and leave unknown fragments alone. Copied links use the current page’s canonical path and descriptive fragment, retain the current query except `login`, and never initiate scrolling. Handle initial loads, reloads, history restoration and same-document re-entry of an unchanged recognised fragment; use the Navigation API where supported because unchanged fragments do not emit `hashchange`. Handle both push and replacement navigation; suppress only the controller’s own history rewrite and ignore query-only preference updates. Canonicalise short aliases after an intercepted transition finishes, because changing history during it aborts the transition. Follow [Resources Anchor Arrival](motion.md#resources-anchor-arrival) for positioning.
 
 ## Playground Heading Fragments
 

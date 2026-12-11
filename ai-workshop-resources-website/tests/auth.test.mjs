@@ -27,7 +27,7 @@ test('persistent cookie and server session expire at exactly seven days, without
  const e=env();const now=1000000;const cookie=await login(e,now);
  for(const flag of ['HttpOnly','Secure','SameSite=Lax','Path=/','Max-Age=604800','Expires='])assert.ok(cookie.includes(flag));
  const fresh=await handleRequest(get('/ai-workshop-resources',cookie),e,now+1000);
- assert.match(await fresh.text(),/system-blueprint-creator/);assert.equal(fresh.headers.get('set-cookie'),null);
+ assert.match(await fresh.text(),/system-brick-builder/);assert.equal(fresh.headers.get('set-cookie'),null);
  assert.equal((await handleRequest(get('/auth/session',cookie),e,now+SESSION_SECONDS*1000-1)).status,200);
  assert.equal((await handleRequest(get('/auth/session',cookie),e,now+SESSION_SECONDS*1000)).status,401);
  assert.doesNotMatch(await (await handleRequest(get('/ai-workshop-resources',cookie),e,now+SESSION_SECONDS*1000+1)).text(),/system-blueprint-creator/);
@@ -70,7 +70,7 @@ test('hosted playground shares the main session and never exposes specimens anon
   const r=await handleRequest(get(path),e,now);const text=await r.text();assert.match(text,/workshop-password/);assert.doesNotMatch(text,/id="playground-title"|system-blueprint-creator|srcdoc=/);assert.match(r.headers.get('cache-control'),/no-store/);
  }
  const cookie=await login(e,now);
- for(const path of ['/ai-workshop-resources','/component-playground']){const r=await handleRequest(get(path,cookie),e,now+1,{renderPlayground:()=>playgroundPage({authenticated:true})});assert.equal(r.status,200);assert.match(await r.text(),path==='/ai-workshop-resources'?/system-blueprint-creator/:/Component Playground/);assert.equal(r.headers.get('set-cookie'),null);}
+ for(const path of ['/ai-workshop-resources','/component-playground']){const r=await handleRequest(get(path,cookie),e,now+1,{renderPlayground:()=>playgroundPage({authenticated:true})});assert.equal(r.status,200);assert.match(await r.text(),path==='/ai-workshop-resources'?/system-brick-builder/:/Component Playground/);assert.equal(r.headers.get('set-cookie'),null);}
  const expired=await handleRequest(get('/component-playground',cookie),e,now+SESSION_SECONDS*1000);assert.doesNotMatch(await expired.text(),/id="playground-title"|srcdoc=/);
  await handleRequest(post('/auth/logout','',{cookie}),e,now+2);
  assert.doesNotMatch(await(await handleRequest(get('/component-playground',cookie),e,now+3)).text(),/id="playground-title"|srcdoc=/);
@@ -109,17 +109,17 @@ test('login=false logs out hosted sessions and true never authenticates',async()
 });
 
 test('Day 1 resources share authentication and isolate their content',async()=>{
- const e=env(),path='/day-1-resources';
+ const e=env(),path='/ai-workshop-resources';
  const anonymous=await(await handleRequest(get(path),e)).text();
- assert.match(anonymous,/<title>Day 1 Resources<\/title>/);
+ assert.match(anonymous,/<title>AI Workshop Resources<\/title>/);
  assert.doesNotMatch(anonymous,/Help me build the first working component/);
  const cookie=await login(e),now=1000001;
  const page=await(await handleRequest(get(path,cookie),e,now)).text();
- assert.match(page,/<h1>Day 1 Resources<\/h1>/);
+ assert.match(page,/<h1>AI Workshop Resources<\/h1>/);
  assert.match(page,/Help me build the first working component/);
  assert.doesNotMatch(page,/aria-labelledby="resource-step-4"/);
- assert.match(page,/new URL\('\/day-1-resources'/);
- const original=await(await handleRequest(get('/ai-workshop-resources',cookie),e,now)).text();
+ assert.match(page,/data-anchor="step-3-system-brick-builder"/);
+ const original=await(await handleRequest(get('/ai-workshop-resources-v1',cookie),e,now)).text();
  assert.match(original,/aria-labelledby="resource-step-4"/);
  assert.doesNotMatch(original,/Help me build the first working component/);
  const redirect=await handleRequest(get('/DAY-1-RESOURCES/?AI=Claude'),e);

@@ -3,14 +3,36 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.389"
-  update_summary: "Add section headings to the System Brick Builder prompt"
-  updated_at: "Fri 11 Dec 2026 at 07:33:13 pm AEDT (+11:00)"
+  doc_revision: "26.12.390"
+  update_summary: "Move both Resources pages to their new canonical addresses"
+  updated_at: "Fri 11 Dec 2026 at 07:38:04 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.388 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 07:38:04 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Make the three-step workshop the main Resources page
+
+### Changed
+
+- Move the original four-step workshop to its v1 address and redirect both names for the three-step workshop to the main address.
+- Use AI Workshop Resources for both page titles and copy each step link with its own page address. Retire superseded named fragments.
+
+### Validation
+
+- Website build, 33 focused tests, built Worker redirect checks and Chromium/WebKit checks — passed.
+- All seven numbered step links — resolved and copied their canonical URLs.
 
 ## v26.12.387 — 2026-12-11
 

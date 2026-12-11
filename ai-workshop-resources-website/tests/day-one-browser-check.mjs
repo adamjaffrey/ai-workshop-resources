@@ -15,10 +15,10 @@ try {
     page.on('pageerror',error=>errors.push(error.message));
     await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copied=text;}}}));
     console.log(engine.name(),width,'open');
-    await page.goto(origin+'/day-1-resources');
+    await page.goto(origin+'/ai-workshop-resources');
     await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-workshop-preparing'));
-    assert.equal(await page.locator('h1').innerText(),'Day 1 Resources');
-    assert.equal(await page.locator('a.page-title-link').getAttribute('href'),'/day-1-resources');
+    assert.equal(await page.locator('h1').innerText(),'AI Workshop Resources');
+    assert.equal(await page.locator('a.page-title-link').getAttribute('href'),'/ai-workshop-resources');
     assert.equal(await page.locator('.step-row').count(),3);
     assert.equal(await page.locator('.step-row').nth(2).locator('h3').innerText(),'System Brick Builder');
     assert.equal(await page.locator('.step-row').nth(2).locator('.slug').innerText(),'system-brick-builder');
@@ -52,10 +52,10 @@ try {
      assert.equal(await page.evaluate(()=>window.copied),dayOnePrompt);
     }
     await page.locator('[data-anchor="step-3-system-brick-builder"]').click();
-    assert.match(await page.evaluate(()=>window.copied),/\/day-1-resources(?:\?[^#]*)?#step-3-system-brick-builder$/);
+    assert.match(await page.evaluate(()=>window.copied),/\/ai-workshop-resources(?:\?[^#]*)?#step-3-system-brick-builder$/);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.screenshot({path:'/tmp/day-one-'+engine.name()+'-'+width+'.png',fullPage:true});
-    await page.goto(origin+'/ai-workshop-resources');
+    await page.goto(origin+'/ai-workshop-resources-v1');
     assert.equal(await page.locator('.step-row').count(),4);
     await checkRows();
     assert.notEqual(await page.locator('#system-blueprint-creator').textContent(),dayOnePrompt);
@@ -77,12 +77,12 @@ try {
      assert.deepEqual(await page.locator('.slug').allTextContents(),expected);
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     }
-    await page.goto(origin+'/day-1-resources?login=false&theme=dark#step-3');
+    await page.goto(origin+'/ai-workshop-resources?login=false&theme=dark#step-3');
     await page.locator('#workshop-password').fill(password);
     await page.locator('#access-form button[type="submit"]').click();
-    await page.waitForURL('**/day-1-resources?theme=dark#step-3-system-brick-builder');
+    await page.waitForURL('**/ai-workshop-resources?theme=dark#step-3-system-brick-builder');
     assert.equal(await page.locator('#system-brick-builder').textContent(),dayOnePrompt);
-    await page.goto(origin+'/day-1-resources#step-4');
+    await page.goto(origin+'/ai-workshop-resources#step-4');
     await page.waitForTimeout(200);
     assert.deepEqual(errors,[]);
     await page.close();

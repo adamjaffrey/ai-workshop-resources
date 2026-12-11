@@ -3,9 +3,9 @@ name: website-url-reference
 description: Define canonical website URLs, redirect aliases, query parameters and authentication behaviour.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.34"
-  update_summary: "Document Python setup and renumbered resource links"
-  updated_at: "Fri 11 Dec 2026 at 07:28:14 pm AEDT (+11:00)"
+  doc_revision: "26.12.35"
+  update_summary: "Map both Resources pages and their current step anchors"
+  updated_at: "Fri 11 Dec 2026 at 07:38:04 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -20,18 +20,18 @@ All paths in this document are relative to `https://workshop.adamjaffrey.chatgpt
 
 | Purpose | Canonical Address or Path | Browser Title |
 | --- | --- | --- |
-| Root and Home Redirects | `/`, `/home`, `/homes`, `/index.html` → `/day-1-resources` | Day 1 Resources |
+| Root and Home Redirects | `/`, `/home`, `/homes`, `/index.html` → `/ai-workshop-resources` | AI Workshop Resources |
 | QR Code and Copy Link | `https://workshop.adamjaffrey.chatgpt.site` | Destination title |
 | Resources | `/ai-workshop-resources` | AI Workshop Resources |
-| Day 1 Resources | `/day-1-resources` | Day 1 Resources |
-| Day 1 Resources Login | `/day-1-resources?login=false` | Day 1 Resources |
+| Original Resources (v1) | `/ai-workshop-resources-v1` | AI Workshop Resources |
+| Original Resources Login | `/ai-workshop-resources-v1?login=false` | AI Workshop Resources |
 | Resources Login | `/ai-workshop-resources?login=false` | AI Workshop Resources |
 | Playground | `/component-playground` | Component Playground |
 | Playground Login | `/component-playground?login=false` | Component Playground |
 
 Earlier prompts used the public script paths `/assets/node-setup/v1/setup.sh` and `/assets/node-setup/v2/setup.sh` (macOS and Linux), and `/assets/node-setup/v1/setup.ps1` and `/assets/node-setup/v2/setup.ps1` (Windows). These paths remain available for previously copied prompts. Current prompts provide command-line setup guidance directly.
 
-Day 1 Resources is a separate protected page at `/day-1-resources`. Both Resources pages share the Node.js Setup and Python Setup prompts as Steps 1 and 2. Day 1 continues with System Brick Builder as Step 3. Copied step links use the current page’s canonical path and fragment. The QR code and its copy action retain the shared workshop address. Local automatic sign-in also supports this route; `?login=true` and `?login=false` retain the shared explicit-login behaviour, and successful login returns to Day 1 Resources with the other query parameters and fragment intact.
+Both pages require a valid session and begin with Node.js Setup and Python Setup. The main page continues with System Brick Builder. The original page at `/ai-workshop-resources-v1` continues with System Blueprint Creator and System Build Assistant. Signing in returns to the requested page with its display preferences and step fragment.
 
 Every supported Playground section uses the same browser title as the Playground root. Page titles do not select or rename URL paths.
 
@@ -60,12 +60,13 @@ The `www` rule requires hosting to accept that hostname and supply its HTTPS cer
 
 ## Resources Aliases
 
-The root and home paths `/`, `/home`, `/homes` and `/index.html` redirect with 301 to `/day-1-resources`, including case and trailing-slash variants. The root is exact-only; named home aliases preserve descendants. Query parameters follow the shared canonicalisation rules. The existing QR code and root-domain copy links therefore open Day 1 Resources.
+The root and home paths `/`, `/home`, `/homes` and `/index.html` redirect with 301 to `/ai-workshop-resources`, including case and trailing-slash variants. The root is exact-only; named home aliases preserve descendants. Query parameters follow the shared canonicalisation rules. The existing QR code and root-domain copy links therefore open the main Resources page.
 
 Every workshop/resource alias below continues to redirect with 301 to `/ai-workshop-resources`. Named aliases also preserve descendants. The canonical path itself does not redirect.
 
 | Group | Alias Paths |
 | --- | --- |
+| Main Page Aliases | `/day-1-resources`, `/ai-workshop-resources-v2` |
 | Workshop | `/workshop`, `/workshops` |
 | Resources | `/resource`, `/resources` |
 | Workshop/Resource Combinations | `/workshop-resource`, `/workshop-resources`, `/workshops-resource`, `/workshops-resources` |
@@ -132,19 +133,19 @@ Only the root and listed canonical section pages currently exist. Pluralisation 
 
 Step links use each page’s canonical path with these fragments:
 
-| Section | Heading | Canonical Anchor URL | Legacy Fragment Alias |
+| Section | Heading | Canonical Anchor URL | Short Fragment Alias |
 | --- | --- | --- | --- |
 | Resources / Node.js Setup | Step 1 | `/ai-workshop-resources`**`#step-1-node-js-setup`** | **`#step-1`** |
 | Resources / Python Setup | Step 2 | `/ai-workshop-resources`**`#step-2-python-setup`** | **`#step-2`** |
-| Resources / System Blueprint Creator | Step 3 | `/ai-workshop-resources`**`#step-3-system-blueprint-creator`** | **`#step-3`**, **`#step-2-system-blueprint-creator`** |
-| Resources / System Build Assistant | Step 4 | `/ai-workshop-resources`**`#step-4-system-build-assistant`** | **`#step-4`**, **`#step-3-system-build-assistant`** |
-| Day 1 / Node.js Setup | Step 1 | `/day-1-resources`**`#step-1-node-js-setup`** | **`#step-1`** |
-| Day 1 / Python Setup | Step 2 | `/day-1-resources`**`#step-2-python-setup`** | **`#step-2`** |
-| Day 1 / System Brick Builder | Step 3 | `/day-1-resources`**`#step-3-system-brick-builder`** | **`#step-3`**, **`#step-2-system-brick-builder`** |
+| Resources / System Brick Builder | Step 3 | `/ai-workshop-resources`**`#step-3-system-brick-builder`** | **`#step-3`** |
+| Resources v1 / Node.js Setup | Step 1 | `/ai-workshop-resources-v1`**`#step-1-node-js-setup`** | **`#step-1`** |
+| Resources v1 / Python Setup | Step 2 | `/ai-workshop-resources-v1`**`#step-2-python-setup`** | **`#step-2`** |
+| Resources v1 / System Blueprint Creator | Step 3 | `/ai-workshop-resources-v1`**`#step-3-system-blueprint-creator`** | **`#step-3`** |
+| Resources v1 / System Build Assistant | Step 4 | `/ai-workshop-resources-v1`**`#step-4-system-build-assistant`** | **`#step-4`** |
 
 Fragments stay in the browser and are not sent to the server. Opening a short alias scrolls to the same destination and rewrites the address bar to the descriptive fragment with `history.replaceState`, without an extra Back-button stop. JavaScript login retains the requested fragment. Unknown fragments remain unchanged.
 
-Clicking Step N or its exterior Hash icon copies the full canonical step URL without scrolling or changing the address bar. Copying preserves the current query parameters except `login`. For example, `/ai-workshop-resources?agent=claude&theme=dark`**`#step-3-system-blueprint-creator`** retains those display preferences.
+Clicking Step N or its exterior Hash icon copies the full canonical step URL without scrolling or changing the address bar. Copying preserves the current query parameters except `login`. For example, `/ai-workshop-resources-v1?agent=claude&theme=dark`**`#step-3-system-blueprint-creator`** retains those display preferences.
 
 Opening, reloading or re-entering a recognised step URL (including same-URL replacement navigation) scrolls the text to 60px below the floating selectors, or 30px on mobile. Travel uses a baseline 1200 CSS px/s with eased 300ms acceleration/deceleration and increases speed to cap long journeys at three seconds; selectors become sticky naturally during travel. Earlier step/card pairs fade out over the final 600ms of scrolling while the selector shadows and floating Wavelength mark fade in; all finish together. Earlier pairs fade back in only when scrolling upwards, retaining their layout space. Near-footer anchors may require extra bottom scroll room. Reduced-motion preferences are respected. The first three Tab stops after arrival are the agent selector, theme selector and target-card content.
 

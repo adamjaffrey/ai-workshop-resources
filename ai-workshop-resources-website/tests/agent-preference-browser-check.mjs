@@ -16,7 +16,7 @@ async function login(){
  await page.getByRole('button',{name:'Log Out',exact:true}).waitFor();
 }
 try{
- await page.goto(origin);assert.equal(await agent(),'codex');
+ await page.goto(origin+'/ai-workshop-resources-v1');assert.equal(await agent(),'codex');
  assert.equal(await page.locator('.gate-submit').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(2, 133, 255)');
  await login();
  for(const width of [320,390,768,1440]){
