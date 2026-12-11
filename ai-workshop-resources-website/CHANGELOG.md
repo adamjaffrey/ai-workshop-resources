@@ -3,14 +3,34 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.401"
-  update_summary: "Refresh both login backdrops for publication"
-  updated_at: "Fri 11 Dec 2026 at 11:31:24 pm AEDT (+11:00)"
+  doc_revision: "26.12.402"
+  update_summary: "Identify each installation and list its status messages"
+  updated_at: "Fri 11 Dec 2026 at 11:46:35 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.400 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 11:46:35 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Identify each installation and list its status messages
+
+### Changed
+
+- Add the workshop step number, setup or skill name, and identifier to each response template. Format each installation status message as a Markdown bullet.
+
+### Validation
+
+- Website build and installation template checks across both resource pages and agent modes — passed.
 
 ## v26.12.399 — 2026-12-11
 
