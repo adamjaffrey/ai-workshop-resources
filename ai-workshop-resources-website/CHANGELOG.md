@@ -3,14 +3,35 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.376"
-  update_summary: "Label installation status and number the skill invocation steps"
-  updated_at: "Fri 11 Dec 2026 at 05:35:21 pm AEDT (+11:00)"
+  doc_revision: "26.12.377"
+  update_summary: "Clarify how to send the skill and when to ask for help"
+  updated_at: "Fri 11 Dec 2026 at 05:41:18 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.375 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 05:41:18 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Clarify how to send the skill and when to ask for help
+
+### Changed
+
+- Use sentence case and place the full stop inside the failure placeholder. Emphasise the new chat thread, tell participants to press Enter after selecting the skill and put optional facilitator help last.
+
+### Validation
+
+- Generated prompts — passed for all six variants, including failure punctuation, the hard line break, the agent-specific numbered steps and the Node.js handoff.
+- Production build — passed with the updated templates and version.
 
 ## v26.12.374 — 2026-12-11
 
