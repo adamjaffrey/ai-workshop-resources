@@ -220,7 +220,7 @@ function sandboxDoc(html,extra='') {
 /* Let gestures chain to the containing Playground page or expanded viewport. */
 html,body,.access-gate{overscroll-behavior:auto!important}</style></head>`);
 
- return html.replace('</body>',`<script>document.querySelectorAll('button,a,pre,.qr-card').forEach(e=>e.setAttribute('data-demo-hover-item',''));${extra}${galleryMaintenanceScript}${naturalPreviewScript}${playgroundKeyboardScript}</script></body>`);
+ return html.replace('</body>',()=>`<script>document.querySelectorAll('button,a,pre,.qr-card').forEach(e=>e.setAttribute('data-demo-hover-item',''));${extra}${galleryMaintenanceScript}${naturalPreviewScript}${playgroundKeyboardScript}</script></body>`);
 }
 // Typography specimens clone real nodes, including ancestor classes needed by contextual CSS.
 const typeManifest=[

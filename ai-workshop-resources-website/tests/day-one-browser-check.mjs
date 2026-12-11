@@ -47,6 +47,9 @@ try {
      await page.waitForFunction(agent=>document.querySelector('[data-agent="'+agent+'"]').getAttribute('aria-pressed')==='true',agent);
      dayOneSetup.set(agent,[await copySetup('nodejs-setup'),await copySetup('python-setup')]);
      assert.deepEqual(await page.locator('.slug').allTextContents(),['nodejs-setup','python-setup','system-brick-builder']);
+     const brick=page.locator('.step-row').nth(2);
+     assert.equal(await brick.locator('.code-label').textContent(),'Use with '+(agent==='codex'?'Codex':'Claude Code'));
+     assert.equal(await brick.locator('[data-copy]').getAttribute('aria-label'),'Copy System Brick Builder Prompt');
      assert.equal(await page.locator('#system-brick-builder').textContent(),dayOnePrompt);
      await page.locator('[data-copy="system-brick-builder"]').click();
      assert.equal(await page.evaluate(()=>window.copied),dayOnePrompt);

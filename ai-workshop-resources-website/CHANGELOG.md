@@ -3,14 +3,38 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.396"
-  update_summary: "Clarify redirect destinations and remove unused Node installers"
-  updated_at: "Fri 11 Dec 2026 at 10:27:52 pm AEDT (+11:00)"
+  doc_revision: "26.12.397"
+  update_summary: "Align workshop prompts and repair the Typography preview"
+  updated_at: "Fri 11 Dec 2026 at 10:39:29 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.395 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 10:39:29 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Align workshop prompts and repair the Typography preview
+
+### Changed
+
+- Describe Brick Builder as a direct prompt in the current workshop introduction, metadata, header and accessible labels. Correct its fifth question.
+- Use the shared facilitator instruction for Python setup failures.
+- Insert embedded Playground scripts literally so the Codex dollar sign survives in Typography specimens.
+
+### Validation
+
+- Website build, 38 unit tests, production redirect checks and seven copied step links — passed.
+- Copied prompts in Chromium and WebKit on both pages and in both agent modes — passed at 390px and 1440px.
+- URL Reference browser matrix and Typography preview — passed, including manual keyboard activation.
 
 ## v26.12.394 — 2026-12-11
 

@@ -25,6 +25,9 @@ test('all installation prompts share simple Node setup and a fresh-terminal chec
       assert.ok(prompt.includes(prerequisites + '\n\n## Skill Installation\n\nRun this command in the shell where the prerequisite checks passed:'));
       assert.ok(prompt.includes('npx --yes skills add adamjaffrey/ai-workshop-resources --skill ' + skill + ' --agent ' + agent + ' --global --yes'));
     }
+    for (const id of ['nodejs-setup','python-setup','system-blueprint-creator','system-build-assistant']) {
+      assert.ok(render(id, agent).includes('➡️ **NEXT:** Show this message to your facilitator for help.'));
+    }
     const dayOne = promptFrom(dayOneResourcePage);
     assert.equal(dayOne('nodejs-setup', agent), render('nodejs-setup', agent));
     assert.equal(dayOne('python-setup', agent), render('python-setup', agent));

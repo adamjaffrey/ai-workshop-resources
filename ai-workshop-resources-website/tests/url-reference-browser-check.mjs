@@ -37,6 +37,9 @@ try{
   if(agent==='codex'&&theme==='light'&&[390,1440].includes(width))await page.screenshot({path:'/tmp/url-reference-'+width+'.png'});
  }
  await page.locator('#tab-url-reference').focus();await page.keyboard.press('ArrowRight');
+ assert.equal(await page.locator('#tab-discovery').evaluate(tab=>tab===document.activeElement),true);
+ assert.equal(await page.locator('#tab-url-reference').getAttribute('aria-selected'),'true');
+ await page.keyboard.press('Enter');
  assert.equal(await page.locator('#tab-discovery').getAttribute('aria-selected'),'true');
  await page.goBack();await page.locator('#panel-url-reference').waitFor({state:'visible'});
  assert.deepEqual(errors,[]);
