@@ -3,14 +3,36 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.390"
-  update_summary: "Move both Resources pages to their new canonical addresses"
-  updated_at: "Fri 11 Dec 2026 at 07:38:04 pm AEDT (+11:00)"
+  doc_revision: "26.12.391"
+  update_summary: "Clarify workshop setup and the next steps for participants"
+  updated_at: "Fri 11 Dec 2026 at 07:45:26 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.389 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 07:45:26 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Clarify workshop setup and the next steps for participants
+
+### Changed
+
+- Explain Python with a spreadsheet example and label Step 4 “Start Your Build”.
+- Name the next workshop step after successful setup and retain the final skill’s invocation instructions.
+
+### Validation
+
+- Website build and shared prerequisite tests — passed.
+- Both workshop pages in Codex and Claude Code modes — checked copied prompts, agent-specific skill commands, invocation syntax and next-step wording.
 
 ## v26.12.388 — 2026-12-11
 

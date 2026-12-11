@@ -57,6 +57,7 @@ try {
     await page.screenshot({path:'/tmp/day-one-'+engine.name()+'-'+width+'.png',fullPage:true});
     await page.goto(origin+'/ai-workshop-resources-v1');
     assert.equal(await page.locator('.step-row').count(),4);
+    assert.equal(await page.locator('.step-purpose').nth(3).innerText(),'Start Your Build');
     await checkRows();
     assert.notEqual(await page.locator('#system-blueprint-creator').textContent(),dayOnePrompt);
     for(const agent of ['codex','claude-code']){
@@ -65,6 +66,20 @@ try {
      await page.waitForFunction(agent=>document.querySelector('[data-agent="'+agent+'"]').getAttribute('aria-pressed')==='true',agent);
      const setup=[await copySetup('nodejs-setup'),await copySetup('python-setup')];
      assert.deepEqual(setup,dayOneSetup.get(agent));
+     const next = step => '➡️ **NEXT:** Return to the workshop page and proceed to Step ' + step + '.';
+     assert.ok(setup[0].includes(next(2)));
+     assert.ok(setup[1].includes(next(3)));
+     for(const skill of ['system-blueprint-creator','system-build-assistant']){
+      const prompt=await copySetup(skill);
+      const codex=agent==='codex';
+      assert.ok(prompt.includes('--agent '+agent+' --global --yes'));
+      assert.ok(prompt.includes('Start a **new chat thread** in '+(codex?'Codex':'Claude Code')+'.'));
+      assert.ok(prompt.includes((codex?'a dollar sign (`$`)':'a forward slash (`/`)')+' immediately followed by `'+skill+'`'));
+      assert.doesNotMatch(prompt,codex?/Claude Code|claude-code|forward slash/:/Codex|--agent codex|dollar sign/);
+      const success=prompt.split('### Success')[1];
+      if(skill==='system-blueprint-creator')assert.ok(success.includes(next(4)));
+      else assert.ok(!success.includes('➡️ **NEXT:**'));
+     }
      assert.match(setup[0],/node --version/);
      assert.match(setup[1],/temporary virtual environment/);
      assert.match(setup[1],/You can use Python for the workshop and future projects/);
