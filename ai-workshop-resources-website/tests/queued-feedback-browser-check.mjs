@@ -16,8 +16,8 @@ try{for(const engine of [chromium,webkit].filter(e=>!process.env.ENGINE||e.name(
  }
  for(const length of ['long','short']){
   if(length==='short')await p.evaluate(()=>scrollTo({top:scrollY-200,behavior:'instant'}));
-  await p.evaluate(()=>window.workshopResourceAnchors.navigate('step-3'));const y=await p.evaluate(()=>scrollY);
-  for(const selector of ['.step-anchor[data-anchor="step-3-system-build-assistant"]']){
+  await p.evaluate(()=>window.workshopResourceAnchors.navigate('step-4'));const y=await p.evaluate(()=>scrollY);
+  for(const selector of ['.step-anchor[data-anchor="step-4-system-build-assistant"]']){
    await p.keyboard.press('Tab');await p.waitForTimeout(100);assert.equal(await p.locator(selector+':focus').count(),1,selector+' '+await p.evaluate(()=>document.activeElement.outerHTML.slice(0,180)));assert.ok(Math.abs(await p.evaluate(()=>scrollY)-y)<1,'Resources landing preserved');
   }
  }

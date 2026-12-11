@@ -4,7 +4,7 @@ import {anchorCopyCSS,installAnchorCopy} from './workshop-anchor-copy.mjs';
 import {headingMetrics} from './workshop-heading-metrics.mjs';
 import {anchorCopyTiming,copyFrames} from './workshop-copy-timing.mjs';
 export const resourceAnchorGap=width=>width<=660?30:60;
-export const resourceAnchors = ['step-1-node-js-setup','step-2-system-blueprint-creator','step-3-system-build-assistant'];
+export const resourceAnchors = ['step-1-node-js-setup','step-2-python-setup','step-3-system-blueprint-creator','step-4-system-build-assistant'];
 export const resourceAnchorCSS=`
 ${anchorCopyCSS}
 /* Keep the text on its right rail; the reserved feedback slot leads it. */
@@ -23,10 +23,24 @@ html[data-resource-anchor-arriving] .step-row[data-anchor-leaving]{opacity:calc(
 
 @media(prefers-reduced-motion:reduce){.step-anchor,.step-anchor::before,.step-anchor-label,.step-anchor-icon,.step-anchor-icon svg,.step-row{transition:none!important}}
 `;
-export function initResourceAnchors(anchors,timing,measureHeading,frames,anchorGap,installCopy,journeyFor){
+function resolveResourceAnchor(fragment, anchors) {
+ let value;
+ try { value = decodeURIComponent(fragment.replace(/^#/, '')); } catch { return null; }
+ if (anchors.includes(value)) return value;
+ const number = /^step-([1-9]\d*)$/.exec(value);
+ if (number) return anchors[Number(number[1]) - 1] || null;
+ // Previously copied named links still lead to the same resource after renumbering.
+ const previous = {
+  'step-2-system-blueprint-creator': 'step-3-system-blueprint-creator',
+  'step-2-system-brick-builder': 'step-3-system-brick-builder',
+  'step-3-system-build-assistant': 'step-4-system-build-assistant',
+ }[value];
+ return anchors.includes(previous) ? previous : null;
+}
+export function initResourceAnchors(anchors,timing,measureHeading,frames,anchorGap,installCopy,journeyFor,resolveAnchor){
  const root=document.documentElement, rows=[...document.querySelectorAll('.step-row')];
  const motion=matchMedia('(prefers-reduced-motion:reduce)');
- const canonical=fragment=>{let value;try{value=decodeURIComponent(fragment.replace(/^#/,''));}catch{return null;}return anchors.includes(value)?value:anchors[/^step-([1-3])$/.exec(value)?.[1]-1]||null;};
+ const canonical=fragment=>resolveAnchor(fragment,anchors);
  const copy=installCopy(document.querySelectorAll('.step-anchor'),button=>{const url=new URL('/ai-workshop-resources',location.origin==='null'?'https://workshop.adamjaffrey.chatgpt.site':location.origin);url.search=location.search;url.searchParams.delete('login');url.hash=button.dataset.anchor;return url;},timing,frames);
  let generation=0,arriving=false,active=false,lastY=scrollY,trimRoom=false,writingURL=false;
  const restore=()=>{for(const row of rows){row.removeAttribute('data-anchor-hidden');row.removeAttribute('data-anchor-leaving');row.inert=false;}};
@@ -97,12 +111,12 @@ export function initResourceAnchors(anchors,timing,measureHeading,frames,anchorG
  if(canonical(initial)){const start=()=>navigate(initial);if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});}
  window.workshopResourceAnchors={navigate,resetCopy:copy.resetCopy};
 }
-export function withResourceAnchors(html){
- for(const [index,anchor] of resourceAnchors.entries()){
+export function withResourceAnchors(html, anchors = resourceAnchors){
+ for(const [index,anchor] of anchors.entries()){
   const text='Step '+(index+1);
   html=html.replace(`aria-labelledby="step-${index+1}"`,`aria-labelledby="resource-step-${index+1}"`);
   html=html.replace(`<h2 class="step-title" id="step-${index+1}">${text}</h2>`,`<h2 class="step-title" id="resource-step-${index+1}"><button type="button" class="step-anchor" data-anchor="${anchor}" aria-label="Copy Link to ${text}"><span class="link-tail"><span class="step-anchor-label">${text}</span><span class="step-anchor-icon text-link-slot" title="Copy Link">${textIcon('hash-modified','step-anchor-hash','step-anchor-hash')}${textIcon('check','step-anchor-success','step-anchor-success')}${textIcon('x','step-anchor-failure','step-anchor-failure')}</span></span></button></h2>`);
  }
- const initial=`(()=>{const h=location.hash.slice(1);if(${JSON.stringify(resourceAnchors)}.includes(h)||/^step-[1-3]$/.test(h)){window.workshopInitialAnchor=location.hash;document.documentElement.dataset.resourceAnchorArriving='';history.replaceState(history.state,'',location.pathname+location.search);}})();`;
- return html.replace('</head>',`<style>${resourceAnchorCSS}</style><script nonce="__NONCE__">${initial}</script></head>`).replace('</body>',`<script nonce="__NONCE__">(${initResourceAnchors.toString()})(${JSON.stringify(resourceAnchors)},${JSON.stringify(anchorCopyTiming)},${headingMetrics.toString()},${copyFrames.toString()},${resourceAnchorGap.toString()},${installAnchorCopy.toString()},${anchorJourney.toString()});</script></body>`);
+ const initial=`(()=>{if((${resolveResourceAnchor.toString()})(location.hash,${JSON.stringify(anchors)})){window.workshopInitialAnchor=location.hash;document.documentElement.dataset.resourceAnchorArriving='';history.replaceState(history.state,'',location.pathname+location.search);}})();`;
+ return html.replace('</head>',`<style>${resourceAnchorCSS}</style><script nonce="__NONCE__">${initial}</script></head>`).replace('</body>',`<script nonce="__NONCE__">(${initResourceAnchors.toString()})(${JSON.stringify(anchors)},${JSON.stringify(anchorCopyTiming)},${headingMetrics.toString()},${copyFrames.toString()},${resourceAnchorGap.toString()},${installAnchorCopy.toString()},${anchorJourney.toString()},${resolveResourceAnchor.toString()});</script></body>`);
 }

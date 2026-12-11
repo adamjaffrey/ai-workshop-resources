@@ -1,4 +1,4 @@
-import {resourcePage} from './workshop-resource-page.mjs';
+import {renderResourcePage} from './workshop-resource-page.mjs';
 
 export const dayOnePrompt = `Help me build the first working component of an AI system for my business.
 
@@ -23,13 +23,10 @@ Keep the first build tightly scoped. Defer additional features, integrations and
 Ask further questions only when the answers are essential to making progress.`;
 
 // Derive the variant from the complete shared page so styles and interactions stay in parity.
-export const dayOneResourcePage = resourcePage
+export const dayOneResourcePage = renderResourcePage(['step-1-node-js-setup', 'step-2-python-setup', 'step-3-system-brick-builder'])
  .replaceAll('AI Workshop Resources', 'Day 1 Resources')
  .replaceAll('/ai-workshop-resources', '/day-1-resources')
- .replace(/<section class="step-row" aria-labelledby="resource-step-3">[\s\S]*?<\/section>/, '')
- .replace("'nodejs-setup', 'system-blueprint-creator', 'system-build-assistant'", "'nodejs-setup', 'system-blueprint-creator'")
- .replaceAll(',"step-3-system-build-assistant"', '')
- .replaceAll('step-[1-3]', 'step-[1-2]')
+ .replace(/<section class="step-row" aria-labelledby="step-4">[\s\S]*?<\/section>/, '')
  .replace('function installationPrompt(skill, agent) {',
   'function installationPrompt(skill, agent) {\n      if (skill === \'system-blueprint-creator\') return ' + JSON.stringify(dayOnePrompt) + ';')
  .replace('A guided interview to turn your chosen workflow into a clear System Blueprint: what to build, what it needs, and what success looks like. After installation, follow your facilitator’s instructions.',

@@ -45,8 +45,8 @@ try {
  }
  // More cards require no new index-specific logic.
  const html=await readFile(new URL('../outputs/workshop-resources-preview.html',import.meta.url),'utf8');
- const cards=[...html.matchAll(/<section class="step-row"[\s\S]*?<\/article>\s*<\/section>/g)];assert.equal(cards.length,3);
- await writeFile(extraFile,html.replace(cards[2][0],cards[2][0].repeat(3)));
+ const cards=[...html.matchAll(/<section class="step-row"[\s\S]*?<\/article>\s*<\/section>/g)];assert.equal(cards.length,4);
+ await writeFile(extraFile,html.replace(cards[2][0],cards[2][0].repeat(2)));
  await page.setViewportSize({width:1440,height:4000});await page.goto(pathToFileURL(extraFile).href);await page.waitForTimeout(2200);
  assert.equal(await page.locator('.step-row').count(),5);
  const events=await page.evaluate(()=>window.revealEvents);assert.ok(events.length>=3);

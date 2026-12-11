@@ -3,14 +3,39 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.387"
-  update_summary: "Simplify participant messages in all three installation prompts"
-  updated_at: "Fri 11 Dec 2026 at 07:23:06 pm AEDT (+11:00)"
+  doc_revision: "26.12.388"
+  update_summary: "Add Python Setup as Step 2 on both Resources pages"
+  updated_at: "Fri 11 Dec 2026 at 07:30:56 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.386 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 07:30:56 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Add Python Setup as Step 2 on both Resources pages
+
+### Added
+
+- Give Python Setup its own card, copy button, agent prompt and step link on AI Workshop Resources and Day 1 Resources.
+
+### Changed
+
+- Move the existing build steps down one position on each page. Retain the alternating desktop layout, mobile stacking, entrance animation and previously copied named links.
+- Advance the Resources backdrop layout revision for the next publication capture. Internal builds continue to use the saved anonymous geometry.
+
+### Validation
+
+- Node.js and Python prompts matched across both pages for both agents. Headless Chromium and WebKit checks at 390px and 1440px, clipboard, layout, reveal, authentication, current and previous step links, production build and LAN preview — passed.
 
 ## v26.12.385 — 2026-12-11
 

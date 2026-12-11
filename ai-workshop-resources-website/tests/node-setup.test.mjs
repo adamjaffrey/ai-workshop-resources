@@ -31,7 +31,8 @@ test('all installation prompts share simple Node setup and a fresh-terminal chec
       assert.ok(prompt.includes('npx --yes skills add adamjaffrey/ai-workshop-resources --skill ' + skill + ' --agent ' + agent + ' --global --yes'));
     }
     const dayOne = promptFrom(dayOneResourcePage);
-    assert.ok(dayOne('nodejs-setup', agent).includes(prerequisites));
+    assert.equal(dayOne('nodejs-setup', agent), render('nodejs-setup', agent));
+    assert.equal(dayOne('python-setup', agent), render('python-setup', agent));
     assert.equal(dayOne('system-brick-builder', agent), dayOnePrompt);
   }
 });

@@ -19,31 +19,57 @@ try {
     await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-workshop-preparing'));
     assert.equal(await page.locator('h1').innerText(),'Day 1 Resources');
     assert.equal(await page.locator('a.page-title-link').getAttribute('href'),'/day-1-resources');
-    assert.equal(await page.locator('.step-row').count(),2);
-    assert.equal(await page.locator('.step-row').nth(1).locator('h3').innerText(),'System Brick Builder');
-    assert.equal(await page.locator('.step-row').nth(1).locator('.slug').innerText(),'system-brick-builder');
+    assert.equal(await page.locator('.step-row').count(),3);
+    assert.equal(await page.locator('.step-row').nth(2).locator('h3').innerText(),'System Brick Builder');
+    assert.equal(await page.locator('.step-row').nth(2).locator('.slug').innerText(),'system-brick-builder');
+    const dayOneSetup = new Map();
+    async function copySetup(id) {
+     await page.locator('[data-copy="'+id+'"]').evaluate(button=>button.click());
+     const text=await page.locator('#'+id).textContent();
+     assert.equal(await page.evaluate(()=>window.copied),text);
+     return text;
+    }
+    async function checkRows() {
+     for(const [i,row] of (await page.locator('.step-row').all()).entries()){
+      await row.locator('.step-title').scrollIntoViewIfNeeded();
+      await page.waitForFunction(i=>document.querySelectorAll('.step-row')[i].classList.contains('is-revealed'),i);
+      const [marker,card]=await row.evaluate(el=>[el.querySelector('.step-marker'),el.querySelector('article')].map(child=>({x:child.offsetLeft,y:child.offsetTop,offset:getComputedStyle(child).getPropertyValue('--reveal-offset').trim()})));
+      assert.equal(card.offset,i%2?'64px':'-64px');
+      assert.equal(marker.offset,card.offset);
+      if(width>660)assert.equal(card.x<marker.x,i%2===1);
+      else assert.ok(card.y>marker.y);
+     }
+    }
+    await checkRows();
     for(const agent of ['codex','claude-code']){
      const choice=page.locator('[data-agent="'+agent+'"]');
      if(await choice.getAttribute('aria-pressed')!=='true')await choice.click();
      await page.waitForFunction(agent=>document.querySelector('[data-agent="'+agent+'"]').getAttribute('aria-pressed')==='true',agent);
-     assert.deepEqual(await page.locator('.slug').allTextContents(),['nodejs-setup','system-brick-builder']);
+     dayOneSetup.set(agent,[await copySetup('nodejs-setup'),await copySetup('python-setup')]);
+     assert.deepEqual(await page.locator('.slug').allTextContents(),['nodejs-setup','python-setup','system-brick-builder']);
      assert.equal(await page.locator('#system-brick-builder').textContent(),dayOnePrompt);
      await page.locator('[data-copy="system-brick-builder"]').click();
      assert.equal(await page.evaluate(()=>window.copied),dayOnePrompt);
     }
-    await page.locator('[data-anchor="step-2-system-brick-builder"]').click();
-    assert.match(await page.evaluate(()=>window.copied),/\/day-1-resources(?:\?[^#]*)?#step-2-system-brick-builder$/);
+    await page.locator('[data-anchor="step-3-system-brick-builder"]').click();
+    assert.match(await page.evaluate(()=>window.copied),/\/day-1-resources(?:\?[^#]*)?#step-3-system-brick-builder$/);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.screenshot({path:'/tmp/day-one-'+engine.name()+'-'+width+'.png',fullPage:true});
     await page.goto(origin+'/ai-workshop-resources');
-    assert.equal(await page.locator('.step-row').count(),3);
+    assert.equal(await page.locator('.step-row').count(),4);
+    await checkRows();
     assert.notEqual(await page.locator('#system-blueprint-creator').textContent(),dayOnePrompt);
     for(const agent of ['codex','claude-code']){
      const choice=page.locator('[data-agent="'+agent+'"]');
      if(await choice.getAttribute('aria-pressed')!=='true')await choice.click();
      await page.waitForFunction(agent=>document.querySelector('[data-agent="'+agent+'"]').getAttribute('aria-pressed')==='true',agent);
+     const setup=[await copySetup('nodejs-setup'),await copySetup('python-setup')];
+     assert.deepEqual(setup,dayOneSetup.get(agent));
+     assert.match(setup[0],/node --version/);
+     assert.match(setup[1],/temporary virtual environment/);
+     assert.match(setup[1],/You can use Python for the workshop and future projects/);
      const prefix=agent==='codex'?'$':'/';
-     const expected=['nodejs-setup',prefix+'system-blueprint-creator',prefix+'system-build-assistant'];
+     const expected=['nodejs-setup','python-setup',prefix+'system-blueprint-creator',prefix+'system-build-assistant'];
      await page.waitForFunction(expected=>JSON.stringify([...document.querySelectorAll('.slug')].map(el=>el.textContent))===JSON.stringify(expected),expected);
      assert.deepEqual(await page.locator('.slug').allTextContents(),expected);
      await page.reload();
@@ -51,12 +77,12 @@ try {
      assert.deepEqual(await page.locator('.slug').allTextContents(),expected);
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     }
-    await page.goto(origin+'/day-1-resources?login=false&theme=dark#step-2');
+    await page.goto(origin+'/day-1-resources?login=false&theme=dark#step-3');
     await page.locator('#workshop-password').fill(password);
     await page.locator('#access-form button[type="submit"]').click();
-    await page.waitForURL('**/day-1-resources?theme=dark#step-2-system-brick-builder');
+    await page.waitForURL('**/day-1-resources?theme=dark#step-3-system-brick-builder');
     assert.equal(await page.locator('#system-brick-builder').textContent(),dayOnePrompt);
-    await page.goto(origin+'/day-1-resources#step-3');
+    await page.goto(origin+'/day-1-resources#step-4');
     await page.waitForTimeout(200);
     assert.deepEqual(errors,[]);
     await page.close();

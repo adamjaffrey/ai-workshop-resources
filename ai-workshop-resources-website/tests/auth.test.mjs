@@ -117,10 +117,10 @@ test('Day 1 resources share authentication and isolate their content',async()=>{
  const page=await(await handleRequest(get(path,cookie),e,now)).text();
  assert.match(page,/<h1>Day 1 Resources<\/h1>/);
  assert.match(page,/Help me build the first working component/);
- assert.doesNotMatch(page,/aria-labelledby="resource-step-3"/);
+ assert.doesNotMatch(page,/aria-labelledby="resource-step-4"/);
  assert.match(page,/new URL\('\/day-1-resources'/);
  const original=await(await handleRequest(get('/ai-workshop-resources',cookie),e,now)).text();
- assert.match(original,/aria-labelledby="resource-step-3"/);
+ assert.match(original,/aria-labelledby="resource-step-4"/);
  assert.doesNotMatch(original,/Help me build the first working component/);
  const redirect=await handleRequest(get('/DAY-1-RESOURCES/?AI=Claude'),e);
  assert.equal(redirect.status,301);assert.equal(redirect.headers.get('location'),path+'?agent=claude');
