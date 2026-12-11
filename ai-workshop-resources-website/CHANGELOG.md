@@ -3,14 +3,35 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.378"
-  update_summary: "Use versioned setup scripts for the workshop Node toolchain"
-  updated_at: "Fri 11 Dec 2026 at 05:57:07 pm AEDT (+11:00)"
+  doc_revision: "26.12.379"
+  update_summary: "Clarify platform setup instructions and skill invocation steps"
+  updated_at: "Fri 11 Dec 2026 at 06:06:04 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.377 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 06:06:04 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Clarify platform setup instructions and skill invocation steps
+
+### Changed
+
+- Label the two platform commands and explicitly stop before graphical setup or skill installation when Node.js setup fails.
+- Separate typing the skill invocation from selecting and sending it in both agents’ success messages.
+
+### Validation
+
+- Copied platform commands, script digests, all six prompt variants and the website build — passed.
 
 ## v26.12.376 — 2026-12-11
 

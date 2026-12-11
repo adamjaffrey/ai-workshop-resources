@@ -22,10 +22,12 @@ export function nodeSetupInstructions() {
     '} finally { if (Test-Path -LiteralPath $file) { Remove-Item -LiteralPath $file } }',
   ].join('\n');
   return [
-    'Use your command-line tools to run exactly one of the two setup commands below, even if the separate setup step was skipped. Reuse the verified toolchain. If the script reports a directory, prepend it to PATH for every subsequent verification and installation command, including commands in a fresh shell. On Windows use npm.cmd and npx.cmd. Respect permission decisions. If setup is blocked or fails, stop and use the failure template. Do not switch installers or ask me to run commands myself.',
-    'macOS or Linux (run this block as one command in a POSIX shell):',
+    'Use your command-line tools to run exactly one of the two setup commands below, even if the separate setup step was skipped. Reuse the verified toolchain. If the script reports a directory, prepend it to PATH for every subsequent verification and installation command, including commands in a fresh shell. On Windows use npm.cmd and npx.cmd. Respect permission decisions. If setup is blocked or fails, stop and use the failure template. Do not switch to a graphical installer or continue to skill installation. Do not ask me to run commands myself.',
+    '### macOS and Linux',
+    'Run this block as one command in a POSIX shell.',
     '```\n(\n' + unix + '\n)\n```',
-    'Windows (run this block as one command in PowerShell):',
+    '### Windows',
+    'Run this block as one command in PowerShell.',
     '```\n& {\n' + windows + '\n}\n```',
   ].join('\n\n');
 }
