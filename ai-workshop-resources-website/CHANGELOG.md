@@ -3,14 +3,35 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.366"
-  update_summary: "Explain installation permission requests in plain English"
-  updated_at: "Fri 11 Dec 2026 at 04:43:59 pm AEDT (+11:00)"
+  doc_revision: "26.12.367"
+  update_summary: "Format workshop success and failure response templates"
+  updated_at: "Fri 11 Dec 2026 at 04:50:18 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.365 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 04:50:18 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Format workshop success and failure response templates
+
+### Changed
+
+- Fence the success and failure templates in all three prompts. Tell the agent to omit the fences in its reply, preserve hard line breaks and separate the failure explanation from the facilitator instruction with a blank line.
+
+### Validation
+
+- Generated templates — passed for all three prompts in Codex and Claude Code, including exact success wording, installation commands, fences and whitespace.
+- Production build — passed with the updated templates and version.
 
 ## v26.12.364 — 2026-12-11
 
