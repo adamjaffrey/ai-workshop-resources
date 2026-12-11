@@ -3,14 +3,35 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.374"
-  update_summary: "Verify workshop skills through the selected agent's user-level folder"
-  updated_at: "Fri 11 Dec 2026 at 05:23:03 pm AEDT (+11:00)"
+  doc_revision: "26.12.375"
+  update_summary: "Show participants how to start each skill in a new chat"
+  updated_at: "Fri 11 Dec 2026 at 05:28:21 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.373 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 05:28:21 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Show participants how to start each skill in a new chat
+
+### Changed
+
+- Show the selected agent and exact skill invocation in the success handoff. Ask participants to start a new chat, select the skill and send their message when the facilitator is ready.
+
+### Validation
+
+- Generated prompts — passed for both skills in Codex and Claude Code. Only the success NEXT line changed. Both Node.js setup prompts matched their previous text.
+- Production build — passed with the updated handoff and version.
 
 ## v26.12.372 — 2026-12-11
 
