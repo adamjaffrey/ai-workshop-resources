@@ -3,14 +3,34 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.402"
-  update_summary: "Identify each installation and list its status messages"
-  updated_at: "Fri 11 Dec 2026 at 11:46:35 pm AEDT (+11:00)"
+  doc_revision: "26.12.403"
+  update_summary: "Refresh login backdrops for the numbered installation prompts"
+  updated_at: "Fri 11 Dec 2026 at 11:57:33 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.401 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 11:57:33 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Refresh login backdrops for the numbered installation prompts
+
+### Changed
+
+- Refresh the Resources and Colours backdrops for publication.
+
+### Validation
+
+- Production build, published-source preflight and anonymous backdrop checks at all five widths — passed.
 
 ## v26.12.400 — 2026-12-11
 
