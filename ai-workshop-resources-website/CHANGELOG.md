@@ -3,14 +3,35 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.367"
-  update_summary: "Format workshop success and failure response templates"
-  updated_at: "Fri 11 Dec 2026 at 04:50:18 pm AEDT (+11:00)"
+  doc_revision: "26.12.368"
+  update_summary: "Align the workshop success and failure instructions"
+  updated_at: "Fri 11 Dec 2026 at 04:56:08 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.366 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 04:56:08 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Align the workshop success and failure instructions
+
+### Changed
+
+- Introduce each template with a standalone condition and put the failure reason and facilitator instruction on consecutive lines with a Markdown hard line break.
+
+### Validation
+
+- Generated prompts — passed for all three steps in both agents, including standalone conditions, exact success text and adjacent failure lines.
+- Production build — passed with the updated prompts and version.
 
 ## v26.12.365 — 2026-12-11
 
