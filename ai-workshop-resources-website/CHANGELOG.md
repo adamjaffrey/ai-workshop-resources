@@ -3,14 +3,35 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.375"
-  update_summary: "Show participants how to start each skill in a new chat"
-  updated_at: "Fri 11 Dec 2026 at 05:28:21 pm AEDT (+11:00)"
+  doc_revision: "26.12.376"
+  update_summary: "Label installation status and number the skill invocation steps"
+  updated_at: "Fri 11 Dec 2026 at 05:35:21 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.374 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 05:35:21 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Label installation status and number the skill invocation steps
+
+### Changed
+
+- Label each participant reply with Installation Status. After skill installation, show three steps under How to Use the Skill. Spell out the agent's invocation prefix separately from the skill name so participants can see what to type.
+
+### Validation
+
+- Generated replies — passed for all six skill and setup prompt variants. Checked all three status headings, the ordered steps, separate prefix and skill name, and the Node.js handoff to Step 2.
+- Production build — passed with the updated templates and version.
 
 ## v26.12.373 — 2026-12-11
 
