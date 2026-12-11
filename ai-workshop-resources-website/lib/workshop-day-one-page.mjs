@@ -1,6 +1,10 @@
 import {renderResourcePage} from './workshop-resource-page.mjs';
 
-export const dayOnePrompt = `Help me build the first working component of an AI system for my business.
+export const dayOnePrompt = `## Task
+
+Help me build the first working component of an AI system for my business.
+
+## Questions
 
 Start by asking me these five questions, one at a time:
 
@@ -10,6 +14,8 @@ Start by asking me these five questions, one at a time:
 4. What important rules should it follow?
 5. How will you know when its done?
 
+## First Build
+
 Once you have enough information:
 
 - Recommend the simplest suitable implementation approach (such as a skill, script, web app or another solution).
@@ -17,6 +23,8 @@ Once you have enough information:
 - Ask the user for approval to begin building the smallest useful working version immediately.
 - Use manual inputs and outputs initially wherever practical.
 - Help me run a real example, inspect the result and improve it.
+
+## Scope
 
 Keep the first build tightly scoped. Defer additional features, integrations and scheduling until the core functionality works.
 

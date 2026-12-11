@@ -3,14 +3,34 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.388"
-  update_summary: "Add Python Setup as Step 2 on both Resources pages"
-  updated_at: "Fri 11 Dec 2026 at 07:30:56 pm AEDT (+11:00)"
+  doc_revision: "26.12.389"
+  update_summary: "Add section headings to the System Brick Builder prompt"
+  updated_at: "Fri 11 Dec 2026 at 07:33:13 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.387 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 07:33:13 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Add section headings to the System Brick Builder prompt
+
+### Changed
+
+- Group the existing instructions under Task, Questions, First Build and Scope.
+
+### Validation
+
+- Original prompt text comparison, both agent variants, website build and local preview — passed.
 
 ## v26.12.386 — 2026-12-11
 
