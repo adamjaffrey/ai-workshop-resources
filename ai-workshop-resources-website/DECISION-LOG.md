@@ -3,9 +3,9 @@ name: website-design-decisions
 description: Index website design decisions, their known rationale and owning rules.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.107"
-  update_summary: "Use fnm for persistent Node installations"
-  updated_at: "Fri 11 Dec 2026 at 06:37:25 pm AEDT (+11:00)"
+  doc_revision: "26.12.108"
+  update_summary: "Restore prose setup and verify both environments"
+  updated_at: "Fri 11 Dec 2026 at 06:47:46 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -14,13 +14,21 @@ metadata:
 
 This log records decisions about the AI Workshop Resources Website and the reasons for them.
 
+## 2026-12-11 — Verify Node in the Participant’s Terminal and the Agent Environment
+
+**Decision:** Use the [shared setup prose](lib/workshop-node-setup.mjs) in all three prompts. Check for a suitable installation in both environments before selecting an installation method. Prefer the computer’s existing tools. Keep the skill installation commands exact.
+
+**Rationale:** The prose-based setup worked in workshop use. A separate check in a fresh terminal establishes whether participants can use npm and npx later. Reusing the local installation procedure avoids requiring a new version manager on unfamiliar machines.
+
+**Current guidance:** Follow the four outcomes in the [shared prerequisites](lib/workshop-node-setup.mjs) and verify any repair in a newly opened terminal outside the workshop project.
+
 ## 2026-12-11 — Resolve One LTS Bundle for Workshop Setup
 
 **Decision:** Use the same two versioned setup commands in all three prompts. Reuse a working toolchain. For a fresh installation, resolve the latest stable LTS release from the official Node index, then fetch the release-specific archive and SHA-256 manifest. Use its bundled npm and npx.
 
 **Rationale:** The agent can follow one procedure on each platform. Reusing working installations avoids unnecessary upgrades. Resolving the LTS version once keeps a download and its verification on the same release even if a new version appears during setup.
 
-**Current guidance:** The [shared commands](lib/workshop-node-setup.mjs) pin the bytes of both [v2 setup scripts](public/assets/node-setup/v2/). Preserve previous script URLs. Check Node, npm and npx in a fresh terminal outside the project. Reuse a suitable general-purpose installation. Fresh installs use the pinned fnm 1.39.0 release and import the verified Node archive into its user-level version directory before selecting the default. Initialise the login shell on macOS and Linux, or expose the default through the Windows user PATH. The agent also checks its installation environment. This supersedes the v1 workshop-only fallback so participants can use the tools in future projects.
+**Current guidance:** The [shared prerequisites](lib/workshop-node-setup.mjs) supersede this procedure. Previously copied prompts can still retrieve the versioned scripts.
 
 <!-- Preserved decision history -->
 # Website Design Decision Log

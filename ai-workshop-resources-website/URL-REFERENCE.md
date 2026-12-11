@@ -3,9 +3,9 @@ name: website-url-reference
 description: Define canonical website URLs, redirect aliases, query parameters and authentication behaviour.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.32"
-  update_summary: "Document v2 Node setup downloads"
-  updated_at: "Fri 11 Dec 2026 at 06:37:25 pm AEDT (+11:00)"
+  doc_revision: "26.12.33"
+  update_summary: "Identify historical Node setup script URLs"
+  updated_at: "Fri 11 Dec 2026 at 06:47:46 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -29,7 +29,7 @@ All paths in this document are relative to `https://workshop.adamjaffrey.chatgpt
 | Playground | `/component-playground` | Component Playground |
 | Playground Login | `/component-playground?login=false` | Component Playground |
 
-The installation prompts download public, versioned setup scripts from `/assets/node-setup/v2/setup.sh` (macOS and Linux) and `/assets/node-setup/v2/setup.ps1` (Windows). Each command verifies the script checksum before running it. The previous v1 script URLs remain available for previously copied prompts.
+Earlier prompts used the public script paths `/assets/node-setup/v1/setup.sh` and `/assets/node-setup/v2/setup.sh` (macOS and Linux), and `/assets/node-setup/v1/setup.ps1` and `/assets/node-setup/v2/setup.ps1` (Windows). These paths remain available for previously copied prompts. Current prompts provide command-line setup guidance directly.
 
 Day 1 Resources is a separate protected page at `/day-1-resources`. It shares the Resources layout, preferences and session handling, with a Day 1 heading, the supplied first-build prompt named System Brick Builder (`system-brick-builder`) in Step 2 and no Step 3. The H1 and copied step links retain `/day-1-resources`; Step 1 retains `#step-1-node-js-setup`; Step 2 uses `#step-2-system-brick-builder`. The short `#step-1`/`#step-2` aliases remain supported. There are no Day 1 aliases for previous step names. Copied Step 2 links use the new fragment. Step 3 fragments are not recognised on this page. The QR code and its copy action retain the shared workshop address. Local automatic sign-in also supports this route; `?login=true` and `?login=false` retain the shared explicit-login behaviour, and successful login returns to Day 1 Resources with the other query parameters and fragment intact.
 

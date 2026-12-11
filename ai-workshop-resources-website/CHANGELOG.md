@@ -3,14 +3,34 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.382"
-  update_summary: "Make Node, npm and npx available after the workshop"
-  updated_at: "Fri 11 Dec 2026 at 06:40:27 pm AEDT (+11:00)"
+  doc_revision: "26.12.383"
+  update_summary: "Restore prose-based Node setup with fresh-terminal verification"
+  updated_at: "Fri 11 Dec 2026 at 06:48:27 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.381 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 06:48:27 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Restore prose-based Node setup with fresh-terminal verification
+
+### Changed
+
+- All three installation prompts check the participant’s usual terminal and the agent environment before installing or repairing Node. Fresh installations follow a trusted command-line procedure appropriate to the computer.
+
+### Validation
+
+- All six prompt variants, the shared Day 1 setup prompt, exact skill installation commands, permission instructions, response templates and website build — passed.
 
 ## v26.12.380 — 2026-12-11
 

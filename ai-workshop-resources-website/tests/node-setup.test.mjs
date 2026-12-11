@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import {createHash} from 'node:crypto';
 import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
@@ -15,18 +14,17 @@ function promptFrom(html) {
   const source = html.match(/function installationPrompt\(skill, agent\) \{[\s\S]*?\n    \}/)[0];
   return runInNewContext('(' + source + ')', {location});
 }
-test('copied launcher blocks match the versioned asset bytes in every prompt', () => {
+test('all installation prompts share the two-environment Node checks', () => {
   const render = promptFrom(resourcePage);
   const prerequisites = render('nodejs-setup', 'codex').split('## Prerequisites\n\n')[1].split('\n\n## Verification')[0];
-  const blocks = [...prerequisites.matchAll(/^```\n([\s\S]*?)\n```$/gm)];
-  assert.equal(blocks.length, 2);
-  for (const [index, file] of ['setup.sh', 'setup.ps1'].entries()) {
-    const path = '/assets/node-setup/v2/' + file;
-    const bytes = readFileSync(new URL('../public' + path, import.meta.url));
-    assert.ok(blocks[index][1].includes(location.origin + path));
-    assert.ok(blocks[index][1].includes(createHash('sha256').update(bytes).digest('hex')));
+  for (const command of ['node', 'npm', 'npx']) assert.ok(prerequisites.includes(command + ' --version'));
+  for (const outcome of ['Both environments work', 'Only the fresh terminal works', 'Only the agent environment works', 'Neither environment works']) {
+    assert.ok(prerequisites.includes(outcome));
   }
   for (const agent of ['codex', 'claude-code']) {
+    for (const id of ['nodejs-setup', 'system-blueprint-creator', 'system-build-assistant']) {
+      assert.doesNotMatch(render(id, agent), /setup script|assets\/node-setup|\bfnm\b/i);
+    }
     for (const skill of ['system-blueprint-creator', 'system-build-assistant']) {
       const prompt = render(skill, agent);
       assert.ok(prompt.includes(prerequisites + '\n\n## Installation'));
