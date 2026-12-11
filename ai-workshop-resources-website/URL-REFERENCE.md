@@ -3,9 +3,9 @@ name: website-url-reference
 description: Define canonical website URLs, redirect aliases, query parameters and authentication behaviour.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.37"
-  update_summary: "Show the destination beside each group of incoming paths"
-  updated_at: "Fri 11 Dec 2026 at 10:27:06 pm AEDT (+11:00)"
+  doc_revision: "26.12.38"
+  update_summary: "List both current Resources login URLs together"
+  updated_at: "Fri 11 Dec 2026 at 10:33:07 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -24,9 +24,10 @@ All paths in this document are relative to `https://workshop.adamjaffrey.chatgpt
 | Main Page Redirects | `/day-1-resources`, `/ai-workshop-resources-v2` → `/ai-workshop-resources` | AI Workshop Resources |
 | QR Code and Copy Link | `https://workshop.adamjaffrey.chatgpt.site` → `/ai-workshop-resources` | AI Workshop Resources |
 | Resources | `/ai-workshop-resources` | AI Workshop Resources |
+| Resources — Use Existing Session or Show Login | `/ai-workshop-resources?login=true` | AI Workshop Resources |
+| Resources — Sign Out and Show Login | `/ai-workshop-resources?login=false` | AI Workshop Resources |
 | Original Resources (v1) | `/ai-workshop-resources-v1` | AI Workshop Resources |
 | Original Resources Login | `/ai-workshop-resources-v1?login=false` | AI Workshop Resources |
-| Resources Login | `/ai-workshop-resources?login=false` | AI Workshop Resources |
 | Playground | `/component-playground` | Component Playground |
 | Playground Login | `/component-playground?login=false` | Component Playground |
 
