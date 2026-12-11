@@ -3,14 +3,35 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.369"
-  update_summary: "Add an action-needed template and share response formatting rules"
-  updated_at: "Fri 11 Dec 2026 at 05:00:06 pm AEDT (+11:00)"
+  doc_revision: "26.12.370"
+  update_summary: "Add workshop prompt headings and clarify Markdown replies"
+  updated_at: "Fri 11 Dec 2026 at 05:04:25 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.368 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 05:04:25 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Add workshop prompt headings and clarify Markdown replies
+
+### Changed
+
+- Give the task, prerequisites, participant communication and permissions their own headings. Instruct the agent to reply in Markdown and leave template syntax unescaped.
+
+### Validation
+
+- Generated prompts — passed for all three steps in both agents. Compared with the previous prompts to verify that only the four headings and shared Markdown instruction changed.
+- Production build — passed with the revised prompts and version.
 
 ## v26.12.367 — 2026-12-11
 
