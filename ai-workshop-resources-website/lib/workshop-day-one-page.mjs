@@ -36,9 +36,9 @@ export const dayOneResourcePage = renderResourcePage(['step-1-node-js-setup', 's
  .replace(/<section class="step-row" aria-labelledby="step-4">[\s\S]*?<\/section>/, '')
  .replace('function installationPrompt(skill, agent) {',
   'function installationPrompt(skill, agent) {\n      if (skill === \'system-blueprint-creator\') return ' + JSON.stringify(dayOnePrompt) + ';')
- .replace('A guided interview to turn your chosen workflow into a clear System Blueprint: what to build, what it needs, and what success looks like. After installation, follow your facilitator’s instructions.',
-  'Build your AI system one brick at a time. Your agent asks five focused questions, recommends the simplest build and helps you create the first working component.')
- .replace('<p class="step-purpose">Plan Your Build</p>', '<p class="step-purpose">Start Your Build</p>')
+ .replace('This skill guides you through an interview about your workflow: what to build, what you need and what success looks like.',
+  'This prompt helps you start building your AI system. Your agent asks five focused questions, then helps you build it one brick at a time.')
+ .replace('<p class="step-purpose">Install the Skill</p>', '<p class="step-purpose">Use This Prompt</p>')
  .replace('<p class="slug" data-skill-name="system-blueprint-creator">$system-blueprint-creator</p>', '<p class="slug">system-blueprint-creator</p>')
  .replaceAll('System Blueprint Creator', 'System Brick Builder')
  .replaceAll('system-blueprint-creator', 'system-brick-builder');

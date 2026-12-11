@@ -3,14 +3,34 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.392"
-  update_summary: "Restore the skill usage handoff after installation"
-  updated_at: "Fri 11 Dec 2026 at 07:48:21 pm AEDT (+11:00)"
+  doc_revision: "26.12.393"
+  update_summary: "Apply the approved workshop card wording"
+  updated_at: "Fri 11 Dec 2026 at 08:19:42 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.391 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 08:19:42 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Apply the approved workshop card wording
+
+### Changed
+
+- Label software setup, skill installation and direct prompt use on both Resources pages. Apply the approved description to each card.
+
+### Validation
+
+- Website build and comparison of all seven rendered cards with the approved table at 390px and 1440px — passed, including every Copy Prompt label.
 
 ## v26.12.390 — 2026-12-11
 

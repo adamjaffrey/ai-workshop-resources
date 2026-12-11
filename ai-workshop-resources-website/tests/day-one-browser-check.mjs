@@ -57,7 +57,7 @@ try {
     await page.screenshot({path:'/tmp/day-one-'+engine.name()+'-'+width+'.png',fullPage:true});
     await page.goto(origin+'/ai-workshop-resources-v1');
     assert.equal(await page.locator('.step-row').count(),4);
-    assert.equal(await page.locator('.step-purpose').nth(3).innerText(),'Start Your Build');
+    assert.equal(await page.locator('.step-purpose').nth(3).innerText(),'Install the Skill');
     await checkRows();
     assert.notEqual(await page.locator('#system-blueprint-creator').textContent(),dayOnePrompt);
     for(const agent of ['codex','claude-code']){
