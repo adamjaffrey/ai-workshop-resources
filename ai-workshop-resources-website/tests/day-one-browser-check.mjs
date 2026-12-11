@@ -77,8 +77,8 @@ try {
       assert.ok(prompt.includes((codex?'a dollar sign (`$`)':'a forward slash (`/`)')+' immediately followed by `'+skill+'`'));
       assert.doesNotMatch(prompt,codex?/Claude Code|claude-code|forward slash/:/Codex|--agent codex|dollar sign/);
       const success=prompt.split('### Success')[1];
-      if(skill==='system-blueprint-creator')assert.ok(success.includes(next(4)));
-      else assert.ok(!success.includes('➡️ **NEXT:**'));
+      assert.ok(success.includes('➡️ **NEXT:** Follow the steps below to use the skill.\n\n## How to Use the Skill'));
+      assert.doesNotMatch(success,/Return to the workshop page/);
      }
      assert.match(setup[0],/node --version/);
      assert.match(setup[1],/temporary virtual environment/);

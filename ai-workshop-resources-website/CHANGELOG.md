@@ -3,14 +3,35 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.391"
-  update_summary: "Clarify workshop setup and the next steps for participants"
-  updated_at: "Fri 11 Dec 2026 at 07:45:26 pm AEDT (+11:00)"
+  doc_revision: "26.12.392"
+  update_summary: "Restore the skill usage handoff after installation"
+  updated_at: "Fri 11 Dec 2026 at 07:48:21 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.390 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 07:48:21 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Restore the skill usage handoff after installation
+
+### Changed
+
+- Both skill installation prompts direct participants to the instructions for starting the installed skill.
+
+### Validation
+
+- Website build and clipboard checks for both skills in Codex and Claude Code modes — passed.
+- Node.js and Python next-step instructions — verified.
 
 ## v26.12.389 — 2026-12-11
 
