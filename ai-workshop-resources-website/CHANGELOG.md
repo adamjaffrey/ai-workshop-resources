@@ -3,14 +3,34 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.383"
-  update_summary: "Restore prose-based Node setup with fresh-terminal verification"
-  updated_at: "Fri 11 Dec 2026 at 06:48:27 pm AEDT (+11:00)"
+  doc_revision: "26.12.384"
+  update_summary: "Simplify Node setup and label the skill installation commands"
+  updated_at: "Fri 11 Dec 2026 at 06:57:41 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.382 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 06:57:41 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Simplify Node setup and label the skill installation commands
+
+### Changed
+
+- Use a short reuse-or-install instruction and one fresh-terminal check in all three prompts. Label the skill-specific commands “Skill Installation” in Steps 2 and 3.
+
+### Validation
+
+- All six prompt variants, the skipped-Step-1 reminder, exact skill commands, response templates and website build — passed.
 
 ## v26.12.381 — 2026-12-11
 

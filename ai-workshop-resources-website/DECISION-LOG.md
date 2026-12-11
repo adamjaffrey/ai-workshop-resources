@@ -3,9 +3,9 @@ name: website-design-decisions
 description: Index website design decisions, their known rationale and owning rules.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.108"
-  update_summary: "Restore prose setup and verify both environments"
-  updated_at: "Fri 11 Dec 2026 at 06:47:46 pm AEDT (+11:00)"
+  doc_revision: "26.12.109"
+  update_summary: "Simplify Node setup to one fresh-terminal check"
+  updated_at: "Fri 11 Dec 2026 at 06:57:19 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -14,13 +14,13 @@ metadata:
 
 This log records decisions about the AI Workshop Resources Website and the reasons for them.
 
-## 2026-12-11 — Verify Node in the Participant’s Terminal and the Agent Environment
+## 2026-12-11 — Verify Node in a Fresh Terminal
 
-**Decision:** Use the [shared setup prose](lib/workshop-node-setup.mjs) in all three prompts. Check for a suitable installation in both environments before selecting an installation method. Prefer the computer’s existing tools. Keep the skill installation commands exact.
+**Decision:** Use the [shared setup prose](lib/workshop-node-setup.mjs) in all three prompts. Reuse a suitable installation. Prefer the computer’s existing tools. Keep the skill installation commands exact.
 
 **Rationale:** The prose-based setup worked in workshop use. A separate check in a fresh terminal establishes whether participants can use npm and npx later. Reusing the local installation procedure avoids requiring a new version manager on unfamiliar machines.
 
-**Current guidance:** Follow the four outcomes in the [shared prerequisites](lib/workshop-node-setup.mjs) and verify any repair in a newly opened terminal outside the workshop project.
+**Current guidance:** Follow the [shared prerequisites](lib/workshop-node-setup.mjs). Before reporting success, verify Node, npm and npx by name in a newly opened terminal outside the workshop project.
 
 ## 2026-12-11 — Resolve One LTS Bundle for Workshop Setup
 
