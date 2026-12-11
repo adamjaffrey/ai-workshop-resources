@@ -3,9 +3,9 @@ name: website-url-reference
 description: Define canonical website URLs, redirect aliases, query parameters and authentication behaviour.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.36"
-  update_summary: "Show the main page redirects alongside canonical addresses"
-  updated_at: "Fri 11 Dec 2026 at 07:42:20 pm AEDT (+11:00)"
+  doc_revision: "26.12.37"
+  update_summary: "Show the destination beside each group of incoming paths"
+  updated_at: "Fri 11 Dec 2026 at 10:27:06 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -22,15 +22,13 @@ All paths in this document are relative to `https://workshop.adamjaffrey.chatgpt
 | --- | --- | --- |
 | Root and Home Redirects | `/`, `/home`, `/homes`, `/index.html` → `/ai-workshop-resources` | AI Workshop Resources |
 | Main Page Redirects | `/day-1-resources`, `/ai-workshop-resources-v2` → `/ai-workshop-resources` | AI Workshop Resources |
-| QR Code and Copy Link | `https://workshop.adamjaffrey.chatgpt.site` | Destination title |
+| QR Code and Copy Link | `https://workshop.adamjaffrey.chatgpt.site` → `/ai-workshop-resources` | AI Workshop Resources |
 | Resources | `/ai-workshop-resources` | AI Workshop Resources |
 | Original Resources (v1) | `/ai-workshop-resources-v1` | AI Workshop Resources |
 | Original Resources Login | `/ai-workshop-resources-v1?login=false` | AI Workshop Resources |
 | Resources Login | `/ai-workshop-resources?login=false` | AI Workshop Resources |
 | Playground | `/component-playground` | Component Playground |
 | Playground Login | `/component-playground?login=false` | Component Playground |
-
-Earlier prompts used the public script paths `/assets/node-setup/v1/setup.sh` and `/assets/node-setup/v2/setup.sh` (macOS and Linux), and `/assets/node-setup/v1/setup.ps1` and `/assets/node-setup/v2/setup.ps1` (Windows). These paths remain available for previously copied prompts. Current prompts provide command-line setup guidance directly.
 
 Both pages require a valid session and begin with Node.js Setup and Python Setup. The main page continues with System Brick Builder. The original page at `/ai-workshop-resources-v1` continues with System Blueprint Creator and System Build Assistant. Signing in returns to the requested page with its display preferences and step fragment.
 
@@ -65,15 +63,16 @@ The root and home paths `/`, `/home`, `/homes` and `/index.html` redirect with 3
 
 Every workshop/resource alias below continues to redirect with 301 to `/ai-workshop-resources`. Named aliases also preserve descendants. The canonical path itself does not redirect.
 
-| Group | Alias Paths |
-| --- | --- |
-| Main Page Aliases | `/day-1-resources`, `/ai-workshop-resources-v2` |
-| Workshop | `/workshop`, `/workshops` |
-| Resources | `/resource`, `/resources` |
-| Workshop/Resource Combinations | `/workshop-resource`, `/workshop-resources`, `/workshops-resource`, `/workshops-resources` |
-| AI | `/ai`, `/ais` |
-| AI Combinations | `/ai-workshop-resource`, `/ai-workshops-resource`, `/ai-workshops-resources` |
-| AIs Combinations | `/ais-workshop-resource`, `/ais-workshop-resources`, `/ais-workshops-resource`, `/ais-workshops-resources` |
+| Group | Incoming Paths | Redirect Destination |
+| --- | --- | --- |
+| Root and Home | `/`, `/home`, `/homes`, `/index.html` | `/ai-workshop-resources` |
+| Main Page Aliases | `/day-1-resources`, `/ai-workshop-resources-v2` | `/ai-workshop-resources` |
+| Workshop | `/workshop`, `/workshops` | `/ai-workshop-resources` |
+| Resources | `/resource`, `/resources` | `/ai-workshop-resources` |
+| Workshop/Resource Combinations | `/workshop-resource`, `/workshop-resources`, `/workshops-resource`, `/workshops-resources` | `/ai-workshop-resources` |
+| AI | `/ai`, `/ais` | `/ai-workshop-resources` |
+| AI Combinations | `/ai-workshop-resource`, `/ai-workshops-resource`, `/ai-workshops-resources` | `/ai-workshop-resources` |
+| AIs Combinations | `/ais-workshop-resource`, `/ais-workshop-resources`, `/ais-workshops-resource`, `/ais-workshops-resources` | `/ai-workshop-resources` |
 
 Together with the canonical path, the table covers every ai/ais × workshop/workshops × resource/resources combination.
 
@@ -89,32 +88,33 @@ The example descendant remains 404 until implemented.
 
 ## Playground Root Aliases
 
-Every alias below redirects with 301 to `/component-playground`, preserving descendants.
+These top-level aliases use 301 redirects and preserve descendants. The URL Reference shortcuts open that tab directly.
 
-| Group | Alias Paths |
-| --- | --- |
-| Component | `/component`, `/components` |
-| Playground | `/playground`, `/playgrounds` |
-| Combined | `/components-playground`, `/component-playgrounds`, `/components-playgrounds` |
-| Style and Guide | `/style`, `/styles`, `/guide`, `/guides` |
-| Style Guide Combinations | `/style-guide`, `/style-guides`, `/styles-guide`, `/styles-guides` |
+| Group | Incoming Paths | Redirect Destination |
+| --- | --- | --- |
+| Component | `/component`, `/components` | `/component-playground` |
+| Playground | `/playground`, `/playgrounds` | `/component-playground` |
+| Combined | `/components-playground`, `/component-playgrounds`, `/components-playgrounds` | `/component-playground` |
+| Style and Guide | `/style`, `/styles`, `/guide`, `/guides` | `/component-playground` |
+| Style Guide Combinations | `/style-guide`, `/style-guides`, `/styles-guide`, `/styles-guides` | `/component-playground` |
+| URL Reference Shortcuts | `/url`, `/urls`, `/reference`, `/references`, `/url-reference`, `/url-references`, `/urls-reference`, `/urls-references` | `/component-playground/url-reference` |
 
 ## Playground Sections
 
-Section aliases work under the canonical Playground root and every root alias above. They use 301 and preserve descendants. Canonical section paths do not redirect.
+Append an incoming slug to `/component-playground/` or any alias for the Playground root. For example, `/playground/colors` redirects to `/component-playground/colours`. Section aliases use 301 and preserve descendants.
 
-| Canonical Path | Alternative Section Slugs |
+| Incoming Section Slugs | Redirect Destination |
 | --- | --- |
-| `/component-playground/components` | `component` |
-| `/component-playground/typography` | `typographies` |
-| `/component-playground/colours` | `colour`, `color`, `colors` |
-| `/component-playground/blocks-and-blur` | `block`, `blocks`, `blur`, `blurs`, `block-and-blur`, `block-and-blurs`, `blocks-and-blurs` |
-| `/component-playground/icons` | `icon` |
-| `/component-playground/status-states` | `error`, `errors`, `status`, `statuses`, `state`, `states`, `status-state`, `statuses-state`, `statuses-states` |
-| `/component-playground/focus-and-selection` | `focus`, `focuses`, `foci`, `selection`, `selections`, `focus-and-selections`, `focuses-and-selection`, `focuses-and-selections`, `foci-and-selection`, `foci-and-selections` |
-| `/component-playground/branding` | `brand`, `brands`, `brandings` |
-| `/component-playground/url-reference` | `url`, `urls`, `reference`, `references`, `url-references`, `urls-reference`, `urls-references` |
-| `/component-playground/easter-egg` | `discovery`, `discoveries`, `easter`, `easters`, `egg`, `eggs`, `easter-eggs`, `easters-egg`, `easters-eggs` |
+| `component` | `/component-playground/components` |
+| `typographies` | `/component-playground/typography` |
+| `colour`, `color`, `colors` | `/component-playground/colours` |
+| `block`, `blocks`, `blur`, `blurs`, `block-and-blur`, `block-and-blurs`, `blocks-and-blurs` | `/component-playground/blocks-and-blur` |
+| `icon` | `/component-playground/icons` |
+| `error`, `errors`, `status`, `statuses`, `state`, `states`, `status-state`, `statuses-state`, `statuses-states` | `/component-playground/status-states` |
+| `focus`, `focuses`, `foci`, `selection`, `selections`, `focus-and-selections`, `focuses-and-selection`, `focuses-and-selections`, `foci-and-selection`, `foci-and-selections` | `/component-playground/focus-and-selection` |
+| `brand`, `brands`, `brandings` | `/component-playground/branding` |
+| `url`, `urls`, `reference`, `references`, `url-references`, `urls-reference`, `urls-references` | `/component-playground/url-reference` |
+| `discovery`, `discoveries`, `easter`, `easters`, `egg`, `eggs`, `easter-eggs`, `easters-egg`, `easters-eggs` | `/component-playground/easter-egg` |
 
 ```text
 /styles-guides/foci-and-selections/example
@@ -124,7 +124,7 @@ Section aliases work under the canonical Playground root and every root alias ab
 → /component-playground/easter-egg/example
 ```
 
-The top-level aliases `/url`, `/urls`, `/reference`, `/references`, `/url-reference`, `/url-references`, `/urls-reference` and `/urls-references` also redirect directly to `/component-playground/url-reference` with 301. They preserve descendants, so `/URLS-REFERENCES/Example` redirects to `/component-playground/url-reference/example`. These aliases also work as section slugs beneath every Playground root alias. Query strings follow the same global canonicalisation rules.
+Top-level URL Reference shortcuts also preserve descendants. For example, `/URLS-REFERENCES/Example` redirects to `/component-playground/url-reference/example`.
 
 Only the root and listed canonical section pages currently exist. Pluralisation uses explicit mappings; it does not rewrite arbitrary descendant words.
 

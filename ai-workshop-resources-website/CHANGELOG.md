@@ -3,14 +3,37 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.395"
-  update_summary: "Shorten setup descriptions and clarify the build assistant’s role"
-  updated_at: "Fri 11 Dec 2026 at 10:19:36 pm AEDT (+11:00)"
+  doc_revision: "26.12.396"
+  update_summary: "Clarify redirect destinations and remove unused Node installers"
+  updated_at: "Fri 11 Dec 2026 at 10:27:52 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.394 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 10:27:52 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Clarify redirect destinations and remove unused Node installers
+
+### Changed
+
+- Show incoming paths or slugs alongside their redirect destinations in the Playground URL Reference.
+- Remove both versions of the shell and PowerShell Node installers from public assets, local preview serving and the Playground reference.
+
+### Validation
+
+- Website build and current workshop setup prompt checks — passed.
+- Rendered redirect tables — all 97 inputs matched their documented 301 destinations.
+- Removed downloads — absent from the built assets and all four former paths returned 404 on the local preview.
 
 ## v26.12.393 — 2026-12-11
 

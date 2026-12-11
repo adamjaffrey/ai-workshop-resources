@@ -3,9 +3,9 @@ name: website-design-decisions
 description: Index website design decisions, their known rationale and owning rules.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.111"
-  update_summary: "Mark the earlier Day 1 alias decision as superseded"
-  updated_at: "Fri 11 Dec 2026 at 07:42:20 pm AEDT (+11:00)"
+  doc_revision: "26.12.112"
+  update_summary: "Record retirement of the unused installer downloads"
+  updated_at: "Fri 11 Dec 2026 at 10:27:06 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -36,7 +36,7 @@ This log records decisions about the AI Workshop Resources Website and the reaso
 
 **Rationale:** The agent can follow one procedure on each platform. Reusing working installations avoids unnecessary upgrades. Resolving the LTS version once keeps a download and its verification on the same release even if a new version appears during setup.
 
-**Current guidance:** The [shared prerequisites](lib/workshop-node-setup.mjs) supersede this procedure. Previously copied prompts can still retrieve the versioned scripts.
+**Current guidance:** The [shared prerequisites](lib/workshop-node-setup.mjs) supersede this procedure. The unused installer downloads were retired on 11 December 2026.
 
 <!-- Preserved decision history -->
 # Website Design Decision Log
