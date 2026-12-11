@@ -3,9 +3,9 @@ name: website-url-reference
 description: Define canonical website URLs, redirect aliases, query parameters and authentication behaviour.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.39"
-  update_summary: "List both login options for every canonical page"
-  updated_at: "Fri 11 Dec 2026 at 11:11:48 pm AEDT (+11:00)"
+  doc_revision: "26.12.40"
+  update_summary: "Limit login examples to the three main pages"
+  updated_at: "Fri 11 Dec 2026 at 11:15:47 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -32,26 +32,6 @@ All paths in this document are relative to `https://workshop.adamjaffrey.chatgpt
 | Playground | `/component-playground` | Component Playground |
 | Playground — Use Existing Session or Show Login | `/component-playground?login=true` | Component Playground |
 | Playground — Sign Out and Show Login | `/component-playground?login=false` | Component Playground |
-| Components — Use Existing Session or Show Login | `/component-playground/components?login=true` | Component Playground |
-| Components — Sign Out and Show Login | `/component-playground/components?login=false` | Component Playground |
-| Typography — Use Existing Session or Show Login | `/component-playground/typography?login=true` | Component Playground |
-| Typography — Sign Out and Show Login | `/component-playground/typography?login=false` | Component Playground |
-| Colours — Use Existing Session or Show Login | `/component-playground/colours?login=true` | Component Playground |
-| Colours — Sign Out and Show Login | `/component-playground/colours?login=false` | Component Playground |
-| Blocks and Blur — Use Existing Session or Show Login | `/component-playground/blocks-and-blur?login=true` | Component Playground |
-| Blocks and Blur — Sign Out and Show Login | `/component-playground/blocks-and-blur?login=false` | Component Playground |
-| Icons — Use Existing Session or Show Login | `/component-playground/icons?login=true` | Component Playground |
-| Icons — Sign Out and Show Login | `/component-playground/icons?login=false` | Component Playground |
-| Status States — Use Existing Session or Show Login | `/component-playground/status-states?login=true` | Component Playground |
-| Status States — Sign Out and Show Login | `/component-playground/status-states?login=false` | Component Playground |
-| Focus and Selection — Use Existing Session or Show Login | `/component-playground/focus-and-selection?login=true` | Component Playground |
-| Focus and Selection — Sign Out and Show Login | `/component-playground/focus-and-selection?login=false` | Component Playground |
-| Branding — Use Existing Session or Show Login | `/component-playground/branding?login=true` | Component Playground |
-| Branding — Sign Out and Show Login | `/component-playground/branding?login=false` | Component Playground |
-| URL Reference — Use Existing Session or Show Login | `/component-playground/url-reference?login=true` | Component Playground |
-| URL Reference — Sign Out and Show Login | `/component-playground/url-reference?login=false` | Component Playground |
-| Easter Egg — Use Existing Session or Show Login | `/component-playground/easter-egg?login=true` | Component Playground |
-| Easter Egg — Sign Out and Show Login | `/component-playground/easter-egg?login=false` | Component Playground |
 
 Both Resources pages require a valid session and begin with Node.js Setup and Python Setup. The main page continues with System Brick Builder. The original page at `/ai-workshop-resources-v1` continues with System Blueprint Creator and System Build Assistant. Signing in returns to the requested page with its display preferences and step fragment.
 
