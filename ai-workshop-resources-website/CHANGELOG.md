@@ -3,14 +3,35 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.371"
-  update_summary: "Preserve template Markdown and label each response outcome"
-  updated_at: "Fri 11 Dec 2026 at 05:08:09 pm AEDT (+11:00)"
+  doc_revision: "26.12.372"
+  update_summary: "Order workshop setup steps and clarify optional failure diagnostics"
+  updated_at: "Fri 11 Dec 2026 at 05:12:48 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.370 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 05:12:48 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Order workshop setup steps and clarify optional failure diagnostics
+
+### Changed
+
+- Put prerequisite checks before the skill installation commands and final verification immediately before the response templates. Add a diagnostic line after NEXT only when a specific error message or code would help the facilitator.
+
+### Validation
+
+- Generated prompts — passed for all three steps in both agents. Verified section order, verification instructions, diagnostic placement and exact command and response template contents.
+- Production build — passed with the revised prompts and version.
 
 ## v26.12.369 — 2026-12-11
 
