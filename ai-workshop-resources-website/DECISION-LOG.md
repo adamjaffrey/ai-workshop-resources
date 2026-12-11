@@ -3,9 +3,9 @@ name: website-design-decisions
 description: Index website design decisions, their known rationale and owning rules.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.105"
-  update_summary: "Migrate the website design history to the project decision log"
-  updated_at: "Tue 01 Dec 2026 at 01:54:15 pm AEDT (+11:00)"
+  doc_revision: "26.12.106"
+  update_summary: "Record the deterministic Node setup and LTS selection rules"
+  updated_at: "Fri 11 Dec 2026 at 05:55:12 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -13,6 +13,14 @@ metadata:
 # Decision Log
 
 This log records decisions about the AI Workshop Resources Website and the reasons for them.
+
+## 2026-12-11 — Resolve One LTS Bundle for Workshop Setup
+
+**Decision:** Use the same two versioned setup commands in all three prompts. Reuse a working toolchain. For a fresh installation, resolve the latest stable LTS release from the official Node index, then fetch the release-specific archive and SHA-256 manifest. Use its bundled npm and npx.
+
+**Rationale:** The agent can follow one procedure on each platform. Reusing working installations avoids unnecessary upgrades. Resolving the LTS version once keeps a download and its verification on the same release even if a new version appears during setup.
+
+**Current guidance:** The [shared commands](lib/workshop-node-setup.mjs) pin the bytes of both [setup scripts](public/assets/node-setup/v1/). Preserve published script versions when changing the procedure. The scripts reuse the current PATH or return a verified workshop tool directory to prepend for subsequent commands.
 
 <!-- Preserved decision history -->
 # Website Design Decision Log

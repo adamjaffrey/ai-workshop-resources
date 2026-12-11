@@ -3,14 +3,41 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.377"
-  update_summary: "Clarify how to send the skill and when to ask for help"
-  updated_at: "Fri 11 Dec 2026 at 05:41:18 pm AEDT (+11:00)"
+  doc_revision: "26.12.378"
+  update_summary: "Use versioned setup scripts for the workshop Node toolchain"
+  updated_at: "Fri 11 Dec 2026 at 05:57:07 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.376 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 05:57:07 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Use versioned setup scripts for the workshop Node toolchain
+
+### Added
+
+- Provide versioned macOS/Linux and Windows setup scripts. Reuse a working Node.js, npm and npx toolchain, or install the latest official LTS bundle in user storage after checking its release-specific SHA-256.
+
+### Changed
+
+- Give all three prompts the same two platform commands. Each launcher checks the script digest before execution. Subsequent commands use the verified tool directory when the script supplies one.
+
+### Validation
+
+- Prompt unit test and headless Chrome clipboard checks — passed for both agents. Both copied launchers downloaded the expected local preview assets and verified toolchain reuse.
+- macOS arm64 — passed a fresh official LTS install, offline managed reuse and fresh-shell version checks. Linux archive selection and checksum rejection passed with simulated platform and network inputs.
+- PowerShell — release selection, install, reuse, checksum rejection and cleanup passed on macOS with Windows command and release fixtures. Native Windows and Linux installation remain unverified.
+- Production build — passed. The two built download assets matched their source bytes.
 
 ## v26.12.375 — 2026-12-11
 

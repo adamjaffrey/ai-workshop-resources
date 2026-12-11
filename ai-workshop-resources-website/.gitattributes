@@ -1,0 +1,2 @@
+public/assets/node-setup/**/*.sh text eol=lf
+public/assets/node-setup/**/*.ps1 text eol=lf

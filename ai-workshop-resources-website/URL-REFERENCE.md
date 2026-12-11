@@ -3,9 +3,9 @@ name: website-url-reference
 description: Define canonical website URLs, redirect aliases, query parameters and authentication behaviour.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.30"
-  update_summary: "Relocate the workshop website project"
-  updated_at: "Tue 01 Dec 2026 at 01:42:04 pm AEDT (+11:00)"
+  doc_revision: "26.12.31"
+  update_summary: "Document the versioned workshop Node setup downloads"
+  updated_at: "Fri 11 Dec 2026 at 05:55:12 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -28,6 +28,8 @@ All paths in this document are relative to `https://workshop.adamjaffrey.chatgpt
 | Resources Login | `/ai-workshop-resources?login=false` | AI Workshop Resources |
 | Playground | `/component-playground` | Component Playground |
 | Playground Login | `/component-playground?login=false` | Component Playground |
+
+The installation prompts download public, versioned setup scripts from `/assets/node-setup/v1/setup.sh` (macOS and Linux) and `/assets/node-setup/v1/setup.ps1` (Windows). Each command verifies the script checksum before running it.
 
 Day 1 Resources is a separate protected page at `/day-1-resources`. It shares the Resources layout, preferences and session handling, with a Day 1 heading, the supplied first-build prompt named System Brick Builder (`system-brick-builder`) in Step 2 and no Step 3. The H1 and copied step links retain `/day-1-resources`; Step 1 retains `#step-1-node-js-setup`; Step 2 uses `#step-2-system-brick-builder`. The short `#step-1`/`#step-2` aliases remain supported. There are no Day 1 aliases for previous step names. Copied Step 2 links use the new fragment. Step 3 fragments are not recognised on this page. The QR code and its copy action retain the shared workshop address. Local automatic sign-in also supports this route; `?login=true` and `?login=false` retain the shared explicit-login behaviour, and successful login returns to Day 1 Resources with the other query parameters and fragment intact.
 
