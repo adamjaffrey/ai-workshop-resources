@@ -3,14 +3,34 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.380"
-  update_summary: "Direct participants to the skill instructions after installation"
-  updated_at: "Fri 11 Dec 2026 at 06:08:15 pm AEDT (+11:00)"
+  doc_revision: "26.12.381"
+  update_summary: "Introduce fenced commands and response templates with colons"
+  updated_at: "Fri 11 Dec 2026 at 06:10:38 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.379 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 06:10:38 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Introduce fenced commands and response templates with colons
+
+### Changed
+
+- End each platform command and response template introduction with a colon in all three installation prompts.
+
+### Validation
+
+- All 34 fenced block introductions across the six prompt variants, the setup test and the website build — passed.
 
 ## v26.12.378 — 2026-12-11
 
