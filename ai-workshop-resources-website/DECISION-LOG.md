@@ -3,9 +3,9 @@ name: website-design-decisions
 description: Index website design decisions, their known rationale and owning rules.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.106"
-  update_summary: "Record the deterministic Node setup and LTS selection rules"
-  updated_at: "Fri 11 Dec 2026 at 05:55:12 pm AEDT (+11:00)"
+  doc_revision: "26.12.107"
+  update_summary: "Use fnm for persistent Node installations"
+  updated_at: "Fri 11 Dec 2026 at 06:37:25 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -20,7 +20,7 @@ This log records decisions about the AI Workshop Resources Website and the reaso
 
 **Rationale:** The agent can follow one procedure on each platform. Reusing working installations avoids unnecessary upgrades. Resolving the LTS version once keeps a download and its verification on the same release even if a new version appears during setup.
 
-**Current guidance:** The [shared commands](lib/workshop-node-setup.mjs) pin the bytes of both [setup scripts](public/assets/node-setup/v1/). Preserve published script versions when changing the procedure. The scripts reuse the current PATH or return a verified workshop tool directory to prepend for subsequent commands.
+**Current guidance:** The [shared commands](lib/workshop-node-setup.mjs) pin the bytes of both [v2 setup scripts](public/assets/node-setup/v2/). Preserve previous script URLs. Check Node, npm and npx in a fresh terminal outside the project. Reuse a suitable general-purpose installation. Fresh installs use the pinned fnm 1.39.0 release and import the verified Node archive into its user-level version directory before selecting the default. Initialise the login shell on macOS and Linux, or expose the default through the Windows user PATH. The agent also checks its installation environment. This supersedes the v1 workshop-only fallback so participants can use the tools in future projects.
 
 <!-- Preserved decision history -->
 # Website Design Decision Log

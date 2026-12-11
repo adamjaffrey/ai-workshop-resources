@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {test} from 'node:test';
 import {runInNewContext} from 'node:vm';
 import {resourcePage} from '../lib/workshop-resource-page.mjs';
@@ -17,7 +21,7 @@ test('copied launcher blocks match the versioned asset bytes in every prompt', (
   const blocks = [...prerequisites.matchAll(/^```\n([\s\S]*?)\n```$/gm)];
   assert.equal(blocks.length, 2);
   for (const [index, file] of ['setup.sh', 'setup.ps1'].entries()) {
-    const path = '/assets/node-setup/v1/' + file;
+    const path = '/assets/node-setup/v2/' + file;
     const bytes = readFileSync(new URL('../public' + path, import.meta.url));
     assert.ok(blocks[index][1].includes(location.origin + path));
     assert.ok(blocks[index][1].includes(createHash('sha256').update(bytes).digest('hex')));
@@ -32,4 +36,36 @@ test('copied launcher blocks match the versioned asset bytes in every prompt', (
     assert.ok(dayOne('nodejs-setup', agent).includes(prerequisites));
     assert.equal(dayOne('system-brick-builder', agent), dayOnePrompt);
   }
+});
+
+test('reuse requires a working general-purpose Node in a fresh terminal', {skip: process.platform === 'win32'}, t => {
+  const home = mkdtempSync(join(tmpdir(), 'node-reuse-'));
+  t.after(() => rmSync(home, {recursive: true, force: true}));
+  const bin = join(home, 'bin');
+  mkdirSync(bin);
+  const script = fileURLToPath(new URL('../public/assets/node-setup/v2/setup.sh', import.meta.url));
+  const profile = 'export PATH="$HOME/bin:/usr/bin:/bin"\n';
+  writeFileSync(join(home, '.bash_profile'), profile);
+  writeFileSync(join(home, '.bashrc'), '. "$HOME/.bash_profile"\n');
+  for (const command of ['node', 'npm', 'npx', 'nvm']) {
+    writeFileSync(join(bin, command), '#!/bin/sh\n' + (command === 'node'
+      ? 'if [ "$1" = -p ]; then echo "$HOME/bin/node"; else echo v24.0.0; fi\n'
+      : 'echo 11.0.0\n'), {mode: 0o755});
+  }
+  const run = () => spawnSync('/bin/sh', [script], {
+    env: {HOME: home, SHELL: '/bin/bash', PATH: bin + ':/usr/bin:/bin'}, encoding: 'utf8',
+  });
+  const reused = run();
+  assert.equal(reused.status, 0, reused.stderr);
+  assert.ok(reused.stdout.includes(bin));
+  assert.equal(readFileSync(join(home, '.bash_profile'), 'utf8'), profile);
+
+  // The agent can see a working toolchain, but the terminal only has the old fallback.
+  const legacy = join(home, 'ai-workshop/node/bundle.old/bin');
+  mkdirSync(legacy, {recursive: true});
+  writeFileSync(join(legacy, 'node'), '#!/bin/sh\necho "$HOME/ai-workshop/node/bundle.old/bin/node"\n', {mode: 0o755});
+  writeFileSync(join(home, '.bash_profile'), 'export PATH="$HOME/ai-workshop/node/bundle.old/bin:$HOME/bin:/usr/bin:/bin"\n');
+  const rejected = run();
+  assert.notEqual(rejected.status, 0);
+  assert.match(rejected.stderr, /existing nvm/);
 });

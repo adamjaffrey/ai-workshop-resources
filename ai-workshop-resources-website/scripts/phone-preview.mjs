@@ -13,6 +13,8 @@ import {handleRequest,makeVerifier,COOKIE} from '../lib/workshop-handler.mjs';
 const assets=new Map([
   ['/assets/node-setup/v1/setup.sh','text/plain'],
   ['/assets/node-setup/v1/setup.ps1','text/plain'],
+  ['/assets/node-setup/v2/setup.sh','text/plain'],
+  ['/assets/node-setup/v2/setup.ps1','text/plain'],
   ['/favicon.png','image/png'],
   ['/assets/markpro-bold.ttf','font/ttf'],
   ['/assets/wavelength-worm.png','image/png'],

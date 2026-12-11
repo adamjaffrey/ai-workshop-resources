@@ -3,14 +3,37 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.381"
-  update_summary: "Introduce fenced commands and response templates with colons"
-  updated_at: "Fri 11 Dec 2026 at 06:10:38 pm AEDT (+11:00)"
+  doc_revision: "26.12.382"
+  update_summary: "Make Node, npm and npx available after the workshop"
+  updated_at: "Fri 11 Dec 2026 at 06:40:27 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.380 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 06:40:27 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Make Node, npm and npx available after the workshop
+
+### Changed
+
+- All three prompts use v2 setup scripts. Reuse requires a working general-purpose toolchain in a fresh terminal. For a fresh install, verify the pinned fnm release and the official Node LTS archive, select the default version and configure access for future projects.
+- Verify the tools by name in the agent environment. Preserve earlier download URLs and leave any existing workshop bundle in place.
+
+### Validation
+
+- macOS arm64 fresh installs in Zsh and Bash, reuse and offline npm and npx commands in an unrelated project — passed.
+- PowerShell fresh-process checks, checksum rejection and official Windows x64 archive verification on macOS — passed. Native Windows and Linux installation remain unverified.
+- Six prompt variants, legacy fallback rejection, production build and preview asset parity — passed.
 
 ## v26.12.379 — 2026-12-11
 
