@@ -84,7 +84,7 @@ try {
      }
      assert.match(setup[0],/node --version/);
      assert.match(setup[1],/temporary virtual environment/);
-     assert.match(setup[1],/The Python prerequisites are ready/);
+     assert.match(setup[1],/You’re ready to build with Python/);
      const prefix=agent==='codex'?'$':'/';
      const expected=['nodejs-setup','python-setup',prefix+'system-blueprint-creator',prefix+'system-build-assistant'];
      await page.waitForFunction(expected=>JSON.stringify([...document.querySelectorAll('.slug')].map(el=>el.textContent))===JSON.stringify(expected),expected);

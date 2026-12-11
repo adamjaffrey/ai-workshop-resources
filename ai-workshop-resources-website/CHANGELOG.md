@@ -3,14 +3,34 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.399"
-  update_summary: "Correct the Python setup success message"
-  updated_at: "Fri 11 Dec 2026 at 11:07:35 pm AEDT (+11:00)"
+  doc_revision: "26.12.400"
+  update_summary: "Simplify the Python setup success message"
+  updated_at: "Fri 11 Dec 2026 at 11:09:47 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.398 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 11:09:47 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Simplify the Python setup success message
+
+### Changed
+
+- Use “You’re ready to build with Python.” as the second success line on both resource pages.
+
+### Validation
+
+- Website build and clipboard checks on both resource pages in Codex and Claude Code modes — passed.
 
 ## v26.12.397 — 2026-12-11
 
