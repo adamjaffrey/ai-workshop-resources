@@ -3,14 +3,35 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.364"
-  update_summary: "Record the refreshed login backdrops for Sites publication"
-  updated_at: "Fri 11 Dec 2026 at 03:44:01 pm AEDT (+11:00)"
+  doc_revision: "26.12.365"
+  update_summary: "Clarify when workshop installation prompts ask participants to act"
+  updated_at: "Fri 11 Dec 2026 at 04:10:39 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.363 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 04:10:39 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Clarify when workshop installation prompts ask participants to act
+
+### Fixed
+
+- Keep permission requests, automatic approvals and self-explanatory approval dialogs quiet in chat. Ask for action only when the participant needs a separate instruction. Direct participants to the facilitator if permission is denied and they have no action available.
+
+### Validation
+
+- Generated prompt comparison — passed for both skills and shared Node.js setup in Codex and Claude Code. Checked all four approval outcomes, installation commands, prerequisites, verification instructions and exact success messages. The Day 1 System Brick Builder prompt matched its previous text.
+- Production build — passed. Both the Resources and Playground bundles contain the revised instructions and display v26.12.363.
 
 ## v26.12.362 — 2026-12-11
 
