@@ -3,14 +3,34 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.393"
-  update_summary: "Apply the approved workshop card wording"
-  updated_at: "Fri 11 Dec 2026 at 08:19:42 pm AEDT (+11:00)"
+  doc_revision: "26.12.394"
+  update_summary: "Update the System Build Assistant card description"
+  updated_at: "Fri 11 Dec 2026 at 08:20:57 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.392 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 08:20:57 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Update the System Build Assistant card description
+
+### Changed
+
+- Describe how the skill uses the System Blueprint to plan the build and waits for agreement before helping build the first version.
+
+### Validation
+
+- Website build and browser check of the exact Step 4 description and Copy Prompt label — passed.
 
 ## v26.12.391 — 2026-12-11
 
