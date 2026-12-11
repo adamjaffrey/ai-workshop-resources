@@ -3,9 +3,9 @@ name: website-url-reference
 description: Define canonical website URLs, redirect aliases, query parameters and authentication behaviour.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.35"
-  update_summary: "Map both Resources pages and their current step anchors"
-  updated_at: "Fri 11 Dec 2026 at 07:38:04 pm AEDT (+11:00)"
+  doc_revision: "26.12.36"
+  update_summary: "Show the main page redirects alongside canonical addresses"
+  updated_at: "Fri 11 Dec 2026 at 07:42:20 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -21,6 +21,7 @@ All paths in this document are relative to `https://workshop.adamjaffrey.chatgpt
 | Purpose | Canonical Address or Path | Browser Title |
 | --- | --- | --- |
 | Root and Home Redirects | `/`, `/home`, `/homes`, `/index.html` → `/ai-workshop-resources` | AI Workshop Resources |
+| Main Page Redirects | `/day-1-resources`, `/ai-workshop-resources-v2` → `/ai-workshop-resources` | AI Workshop Resources |
 | QR Code and Copy Link | `https://workshop.adamjaffrey.chatgpt.site` | Destination title |
 | Resources | `/ai-workshop-resources` | AI Workshop Resources |
 | Original Resources (v1) | `/ai-workshop-resources-v1` | AI Workshop Resources |
@@ -77,11 +78,11 @@ Every workshop/resource alias below continues to redirect with 301 to `/ai-works
 Together with the canonical path, the table covers every ai/ais × workshop/workshops × resource/resources combination.
 
 ```text
-/resources/day-1-resources
-→ /ai-workshop-resources/day-1-resources
+/resources/example
+→ /ai-workshop-resources/example
 
-/AIS-WORKSHOPS-RESOURCE/Day-1-Resources/
-→ /ai-workshop-resources/day-1-resources
+/AIS-WORKSHOPS-RESOURCE/Example/
+→ /ai-workshop-resources/example
 ```
 
 The example descendant remains 404 until implemented.

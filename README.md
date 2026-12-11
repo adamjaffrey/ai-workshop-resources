@@ -3,9 +3,9 @@ name: ai-workshop-resources
 description: Index independently maintained workshop products and their tracking.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.5"
-  update_summary: "Link to the migrated website decision log"
-  updated_at: "Tue 01 Dec 2026 at 01:54:15 pm AEDT (+11:00)"
+  doc_revision: "26.12.6"
+  update_summary: "Link to the website’s canonical route inventory"
+  updated_at: "Fri 11 Dec 2026 at 07:42:20 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -24,6 +24,8 @@ This repository contains six independently maintained products: the workshop web
 | [Create Projects Folder](create-projects-folder/README.md) | [create-projects-folder/CHANGELOG.md](create-projects-folder/CHANGELOG.md) | [create-projects-folder/BACKLOG.md](create-projects-folder/BACKLOG.md) |
 | [System Blueprint Creator](system-blueprint-creator/README.md) | [system-blueprint-creator/CHANGELOG.md](system-blueprint-creator/CHANGELOG.md) | [system-blueprint-creator/BACKLOG.md](system-blueprint-creator/BACKLOG.md) |
 | [System Build Assistant](system-build-assistant/README.md) | [system-build-assistant/CHANGELOG.md](system-build-assistant/CHANGELOG.md) | [system-build-assistant/BACKLOG.md](system-build-assistant/BACKLOG.md) |
+
+The [website URL reference](ai-workshop-resources-website/URL-REFERENCE.md#canonical-addresses-and-page-titles) lists the current and original workshop pages, their redirects and the Playground.
 
 ## Website Design Decisions
 
