@@ -3,14 +3,34 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.385"
-  update_summary: "Name both Return and Enter in the skill picker instructions"
-  updated_at: "Fri 11 Dec 2026 at 07:02:33 pm AEDT (+11:00)"
+  doc_revision: "26.12.386"
+  update_summary: "Run skill installations in the shell that passed the prerequisite checks"
+  updated_at: "Fri 11 Dec 2026 at 07:05:03 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.384 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 07:05:03 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Run skill installations in the shell that passed the prerequisite checks
+
+### Changed
+
+- Steps 2 and 3 direct the agent to run the skill installation command in the verified shell.
+
+### Validation
+
+- Both skills for both agents, the website build and local preview — passed.
 
 ## v26.12.383 — 2026-12-11
 
