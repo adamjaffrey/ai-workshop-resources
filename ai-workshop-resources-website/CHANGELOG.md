@@ -3,14 +3,35 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.368"
-  update_summary: "Align the workshop success and failure instructions"
-  updated_at: "Fri 11 Dec 2026 at 04:56:08 pm AEDT (+11:00)"
+  doc_revision: "26.12.369"
+  update_summary: "Add an action-needed template and share response formatting rules"
+  updated_at: "Fri 11 Dec 2026 at 05:00:06 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.367 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 05:00:06 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Add an action-needed template and share response formatting rules
+
+### Changed
+
+- Group action-needed, failure and success replies under shared instructions to omit code fences and preserve Markdown hard line breaks. Use the single-line action template when the participant needs a separate instruction in chat.
+
+### Validation
+
+- Generated prompts — passed for all three steps in both agents, including template order, shared formatting, exact success wording and two-space hard line breaks.
+- Production build — passed with the revised templates and version.
 
 ## v26.12.366 — 2026-12-11
 
