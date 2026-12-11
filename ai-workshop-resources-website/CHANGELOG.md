@@ -3,14 +3,35 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.372"
-  update_summary: "Order workshop setup steps and clarify optional failure diagnostics"
-  updated_at: "Fri 11 Dec 2026 at 05:12:48 pm AEDT (+11:00)"
+  doc_revision: "26.12.373"
+  update_summary: "Clarify the user-level installation scope for both workshop skills"
+  updated_at: "Fri 11 Dec 2026 at 05:14:40 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.371 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 05:14:40 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Clarify the user-level installation scope for both workshop skills
+
+### Changed
+
+- Name the selected agent in the opening installation instruction and specify its default user-level skills location for access across all projects.
+
+### Validation
+
+- Generated prompts — passed for both skills in both agents. Only the opening sentence changed. Both Node.js setup variants matched their previous text.
+- Production build — passed with the revised prompts and version.
 
 ## v26.12.370 — 2026-12-11
 
