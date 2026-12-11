@@ -3,14 +3,34 @@ name: changelog
 description: Record finalised software artefacts for this project.
 metadata:
   doc_schema: "doc/v3"
-  doc_revision: "26.12.386"
-  update_summary: "Run skill installations in the shell that passed the prerequisite checks"
-  updated_at: "Fri 11 Dec 2026 at 07:05:03 pm AEDT (+11:00)"
+  doc_revision: "26.12.387"
+  update_summary: "Simplify participant messages in all three installation prompts"
+  updated_at: "Fri 11 Dec 2026 at 07:23:06 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
 
 # Changelog
+
+## v26.12.385 — 2026-12-11
+
+**Built at:** Fri 11 Dec 2026 at 07:23:06 pm AEDT (+11:00)
+
+**Built by:** Adam Jaffrey
+
+**Build assisted by agent:** ChatGPT Codex
+
+### Summary
+
+Simplify participant messages in all three installation prompts
+
+### Changed
+
+- Simplify the Node.js explanation, success messages, skill selection instructions and facilitator handoff. Direct participants completing Step 1 to Step 2.
+
+### Validation
+
+- Approved wording in all six prompt variants and shared Day 1 setup, website build and local preview — passed.
 
 ## v26.12.384 — 2026-12-11
 
